@@ -1,0 +1,115 @@
+/* UMLFS public site content.
+   Only approved, public information goes in this file. It is generated from the
+   "Website Feed" tab of the Ops Hub sheet. Edit that tab, set Show on site to Yes,
+   then ask any of the club AIs to "sync the website". Never paste private sheet data here. */
+window.SITE = {
+  updated: "2026-12-07",
+  email: "anthony_ferriero@student.uml.edu",
+  join: "https://uml.campusgroups.com/finance/club_signup",
+  campusgroups: "https://uml.campusgroups.com/finance",
+  linkedin: "https://www.linkedin.com/company/finance-society-uml/",
+  linkedinDocs: "https://www.linkedin.com/company/finance-society-uml/posts/?feedView=documents",
+
+  stats: [
+    ["500+", "Members on CampusGroups"],
+    ["7", "Events and trips, fall 2026"],
+    ["10", "Students on the e-board"],
+    ["$0", "To join, any major"]
+  ],
+
+  /* Official 2026-2027 executive board, as announced in the Meet the E-Board post.
+     Photos come from that post. Add linkedin only with each person's OK. */
+  board: [
+    { name: "Tony Ferriero", role: "President", year: "2027", photo: "img/board/tony-ferriero.jpg",
+      owns: "Leads the club, its firm relationships, conferences and competitions.",
+      exp: "Debt Capital Markets Analyst Intern at Finsight Group",
+      bio: "Senior in the Manning School of Business studying finance and marketing, and a Bloomberg Terminal Assistant.",
+      linkedin: "https://www.linkedin.com/in/anthony-ferriero" },
+    { name: "Anna Bethune", role: "Vice President", year: "2027", photo: "img/board/anna-bethune.jpg",
+      owns: "Runs club operations alongside the president.", exp: "Financial Analyst Intern at Fidelity", bio: "", linkedin: "" },
+    { name: "Christina Tenta", role: "Secretary", year: "2028", photo: "img/board/christina-tenta.jpg",
+      owns: "Meeting notes, records and member communication.", exp: "Intern at Hellenic Rehab and Nursing Center", bio: "", linkedin: "" },
+    { name: "Pratham Jariwala", role: "Director of Development", year: "2027", photo: "img/board/pratham-jariwala.jpg",
+      owns: "Partnerships and volunteer outreach.", exp: "Co-author of a research report on the SpaceX IPO", bio: "", linkedin: "" },
+    { name: "Colby Julsonnet", role: "Treasurer", year: "2027", photo: "img/board/colby-julsonnet.jpg",
+      owns: "Budget, reimbursements and SGA grants.", exp: "Casualty Claims Intern at The Hanover Insurance Group", bio: "", linkedin: "" },
+    { name: "Aleena Baig", role: "Marketing Director", year: "2027", photo: "img/board/aleena-baig.jpg",
+      owns: "Flyers, social media and event promotion.", exp: "Assistant Director at Bobbles and Lace", bio: "", linkedin: "" },
+    { name: "Regina Wasaidy", role: "Marketing Director", year: "2028", photo: "img/board/regina-wasaidy.jpg",
+      owns: "Flyers, social media and event promotion.", exp: "Audit and Assurance Intern at Deloitte", bio: "", linkedin: "" },
+    { name: "Ricky Wang", role: "Event Coordinator", year: "2029", photo: "img/board/ricky-wang.jpg",
+      owns: "Event logistics, rooms and check-in, and co-leads the analyst team.", exp: "Builds his own stock pitch decks", bio: "", linkedin: "" },
+    { name: "Derek Zeena", role: "Event Coordinator", year: "2027", photo: "img/board/derek-zeena.jpg",
+      owns: "Event logistics and club merchandise.", exp: "Service Representative at WestFit", bio: "", linkedin: "" },
+    { name: "John Gibbons", role: "Corporate Relations", year: "2029", photo: "img/board/john-gibbons.jpg",
+      owns: "Reaches out to speakers and firms, and co-leads the analyst team.", exp: "Sales Manager at ACE Hardware", bio: "", linkedin: "" }
+  ],
+
+  /* Analyst team, as credited on the Weekly Market Brief. Photos are their LinkedIn headshots. */
+  analysts: [
+    { name: "Andre Pacheco", role: "Research Analyst", photo: "img/analysts/andre-pacheco.jpg" },
+    { name: "Olivia Costello", role: "Research Analyst", photo: "img/analysts/olivia-costello.jpg" },
+    { name: "Andy Gerasimov", role: "Research Analyst", photo: "img/analysts/andy-gerasimov.jpg" },
+    { name: "Anthony Massaro", role: "Research Analyst", photo: "img/analysts/anthony-massaro.jpg" }
+  ],
+  analystEditors: "Edited by Ricky Wang and John Gibbons",
+
+  /* status: upcoming or past. Only confirmed, public events. No tentative events, no internal meetings. */
+  events: [
+    { id: "trivia-2026", title: "Closing the Books Trivia Night", date: "2026-12-07", start: "17:00", end: "19:00",
+      cat: "Networking", loc: "Alumni Hall, UMass Lowell", attire: "Quarter zips or business casual",
+      details: "End of semester trivia with clubs across campus.", reg: "", status: "upcoming" },
+    { id: "loomis-2027", title: "Loomis Sayles Site Visit", date: "2027-02-23", start: "10:00", end: "11:30",
+      cat: "Site visit", loc: "One Financial Center, Boston", attire: "Business professional. Navy suit.",
+      details: "A panel of four and a tour of the sales and trading floor at one of Boston's biggest fixed income and equity managers. About 15 seats are open to members by application, with a resume. Applications open Jan 19 and close Jan 30. We take the commuter rail from Lowell around 8 AM.",
+      reg: "Application opens Jan 19. The link goes out on CampusGroups.", status: "upcoming" },
+
+    { id: "babylon-2026", title: "From Gold to Tokens", date: "2026-09-21", cat: "Speaker", loc: "UMass Lowell",
+      details: "Prof. Ravi Jain, CFA, on The Richest Man in Babylon and how wealth and markets have changed. With the Donahue Center for Business Ethics.", status: "past" },
+    { id: "bftw-2026", title: "Boston Fintech Week", date: "2026-09-22", cat: "Conference", loc: "Federal Reserve Bank of Boston",
+      details: "Members went to the Fintech Sandbox student career and networking day at the Boston Fed.", status: "past" },
+    { id: "kinsley-2026", title: "Develop Your Corporate Financial Acumen", date: "2026-10-01", cat: "Speaker", loc: "UMass Lowell",
+      details: "Kim Kinsley of Pratt and Whitney on corporate finance. With the Rist DifferenceMaker Institute.", status: "past" },
+    { id: "linkedin-2026", title: "LinkedIn Workshop", date: "2026-10-28", cat: "Workshop", loc: "Pulichino Tong Business Center",
+      details: "Live LinkedIn profile reviews and free headshots. With the Real Estate Network Association.", status: "past",
+      photo: "img/workshop-stage.jpg" },
+    { id: "fireside-2026", title: "The Future of Trading on Wall Street", date: "2026-11-19", cat: "Speaker", loc: "UMass Lowell",
+      details: "A fireside chat on 24 hour trading with Jimmy McGrail of IntelligentCross and Anthony Fortunato of Instinet.", status: "past",
+      photo: "img/fireside.jpg" },
+    { id: "ai-2026", title: "AI Portfolio Builder Workshop", date: "2026-12-02", cat: "Workshop", loc: "UMass Lowell",
+      details: "Building portfolios with AI tools, plus a holiday potluck with other clubs.", status: "past" }
+  ],
+
+  /* Research and newsletter archive. Add an entry when a piece is approved for public release. */
+  research: [
+    { date: "Nov 23, 2026", cat: "Newsletter", issue: "Issue 6", title: "Stocks Fell Hard on AI Worries. The Fed Still Wants to Hike.",
+      summary: "NVIDIA beat earnings and still fell 22.9%. The S&P 500 lost 8.6% and the Nasdaq 10.0% while money moved into Treasuries and the 10-year yield fell 23 bp to 4.92%.",
+      week: "Week ending Nov 20", img: "img/research/brief-06.jpg" },
+    { date: "Nov 16, 2026", cat: "Newsletter", issue: "Issue 5", title: "Stocks Bounced Back. The Bond Market Is Bracing for a Fed Hike.",
+      summary: "Hot October inflation sent the 10-year yield to 5.15% even as stocks rallied. Stock of the week: NVIDIA. Credit corner: why borrowing got pricier while spreads tightened.",
+      week: "Nov 6 to Nov 13", img: "img/research/brief-05.jpg" },
+    { date: "Nov 9, 2026", cat: "Newsletter", issue: "Issue 4", title: "Oil Plunged. Tech Sold Off. Strong Jobs Kept Rate Hikes in Play.",
+      summary: "Oil fell about 13%, the Nasdaq dropped 3.4% and payrolls came in at 165K against 65K expected. Stock of the week: AppLovin. Credit corner: Meta's $15B bond deal.",
+      week: "Week ending Nov 6", img: "img/research/brief-04.jpg" },
+    { date: "Nov 2, 2026", cat: "Newsletter", issue: "Issue 3", title: "Tech Sold Off, Oil Stayed Above $100, and the Fed's Next Move May Be a Hike.",
+      summary: "AI spending worries pushed the Nasdaq down 2.00% while oil held above $100. Stock of the week: General Motors, up 15.12%.",
+      week: "Oct 23 to Oct 30", img: "img/research/brief-03.jpg" },
+    { date: "Oct 26, 2026", cat: "Newsletter", issue: "Issue 2", title: "Tech Sank. Bonds Rallied. Then Oil Surged.",
+      summary: "Meta's earnings and AI spending, how Treasury prices and yields move together, oil supply risk and inflation, and corporate credit.",
+      week: "Oct 19 to Oct 23", img: "img/research/brief-02.jpg" },
+    { date: "Oct 19, 2026", cat: "Newsletter", issue: "Issue 1", title: "Bond Yields Fell. Stocks Still Dropped.",
+      summary: "The 10-year yield fell 15 bp to 5.09% but the Nasdaq lost 4.48% as inflation, $100 oil and AI debt weighed on markets. CoreWeave fell about 25%.",
+      week: "Oct 12 to Oct 16", img: "img/research/brief-01.jpg" },
+    { date: "Oct 26, 2026", cat: "Case study", issue: "Case 1", title: "Is RXO Worth the Takeover Premium?",
+      summary: "C.H. Robinson's $5.8 billion bid for RXO. Members built the deal model, tested the synergies and made a recommendation to the board. Best submission won a $50 gift card.",
+      week: "M&A case, level 1", img: "img/research/case-01.jpg" }
+  ],
+
+  competitions: [
+    { name: "Bloomberg Global Trading Challenge", what: "Teams run a simulated portfolio on the Bloomberg Terminal against schools around the world.", when: "Fall", who: "Any student. Run at UML by Prof. Weicker.", note: "Members competed in fall 2026." },
+    { name: "Stock pitch competitions", what: "Teams of three or four pitch one stock to judges from the industry, at schools around the country.", when: "Spring", who: "Undergrads, any major", note: "" },
+    { name: "Credit pitch and credit rating competitions", what: "Instead of a stock, teams analyze a company's debt or assign it a credit rating.", when: "Spring", who: "Undergrads interested in credit", note: "" },
+    { name: "CFA Institute Research Challenge", what: "A team writes a full equity research report and presents it to CFA charterholder judges.", when: "Starts each fall", who: "A team of three to five students with a faculty advisor", note: "" },
+    { name: "Case competitions", what: "Short team cases on a real company or bank, often open to any major.", when: "Year round", who: "Any major", note: "" }
+  ]
+};

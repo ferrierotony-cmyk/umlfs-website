@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UML Finance Society</title>
+<meta name="description" content="The UMass Lowell Finance Society. Speakers, site visits, an analyst program and career prep for students in every major.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="data/site.js"></script>
+<style>
+/* VOICE institutional and plain: a research desk, not a pep rally
+   IDEA the logo's ticker strip is the spine: mono labels read like quote lines, real photos carry the proof
+   COLOUR brand navy #081828, charcoal #1d2733, brand blue #3068A8, ticker green #5FA88C used sparingly, white
+   TYPE Archivo 900 display like the wordmark, IBM Plex Mono labels, Source Sans 3 text */
+:root{color-scheme:light;--navy:#081828;--char:#1d2733;--blue:#3068A8;--blue-d:#24578f;--green:#5FA88C;--green-d:#2c7259;--ink:#0b1a2b;--soft:#4b5b6e;--line:#d9e1ea;--paper:#f4f7fa;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,system-ui,sans-serif;line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,80px);font-weight:900}
+h2{font-size:clamp(30px,4vw,48px);font-weight:900}
+h3{font-size:20px;font-weight:800;letter-spacing:-.01em}
+p{margin:0 0 12px}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--navy);color:#fff}
+.grey{background:var(--paper)}
+.kicker{font:600 13px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.kicker::before{content:"";width:8px;height:8px;flex:none;background:var(--green);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.dark .kicker{color:#9cc0e6}
+.lede{color:var(--soft);max-width:62ch;font-size:19px;margin-top:14px}
+.dark .lede,.dark .muted{color:#b9cadb}
+.muted{color:var(--soft)}
+.mono{font:600 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font:700 16px "Source Sans 3",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s}
+.btn.go{background:var(--green);color:var(--navy)}
+.btn.go:hover{background:#78bba1}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.blue:hover{background:var(--blue-d)}
+.btn.line{border-color:currentColor;background:transparent;color:inherit}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--min,260px)),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:10px;padding:24px;background:#fff}
+.dark .card{background:transparent;border-color:#23405f}
+.card p{color:var(--soft);font-size:16px;margin:10px 0 0}
+.dark .card p{color:#b9cadb}
+.card .mono{color:var(--blue)}
+.dark .card .mono{color:var(--green)}
+.card h3{margin-top:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 72px;align-items:start}
+.rows{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.rows li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.rows b{font:600 12px/1.7 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.bullets{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bullets li{padding-left:22px;position:relative}
+.bullets li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;background:var(--green);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.note{border-left:3px solid var(--blue);background:var(--paper);padding:14px 18px;color:var(--soft);font-size:15px;border-radius:0 6px 6px 0}
+.empty{border:1px dashed #b8c4d1;border-radius:10px;padding:28px;text-align:center;color:var(--soft)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}.rows li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:30}
+.skip:focus{left:8px}
+.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:10px 24px;padding:10px max(5vw,18px)}
+.brand{margin-right:auto}
+.brand img{height:42px;width:auto}
+.menu{display:flex;align-items:center;gap:2px 20px}
+.menu a{text-decoration:none;font-weight:600;font-size:15.5px;padding:8px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.menu a:hover,.menu a[aria-current=page]{border-color:var(--green)}
+.more{position:relative}
+.more summary{list-style:none;cursor:pointer;font-weight:600;font-size:15.5px;padding:8px 0}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:" \25BE";color:var(--blue)}
+.more .drop{position:absolute;right:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px rgba(8,24,40,.12);padding:8px;display:grid;min-width:230px}
+.more .drop a{padding:9px 12px;border:0;border-radius:6px}
+.more .drop a:hover{background:var(--paper)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:6px;min-height:42px;padding:0 12px;font:700 15px "Source Sans 3",sans-serif;cursor:pointer}
+.tape{background:var(--navy);color:#cfe0f0;overflow:hidden;border-bottom:1px solid #1c3654}
+.tape .run{display:flex;width:max-content;animation:tape 70s linear infinite}
+.tape:hover .run{animation-play-state:paused}
+.tape ul{display:flex;list-style:none;margin:0;padding:0}
+.tape li{font:500 12.5px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:11px 26px;white-space:nowrap;border-right:1px solid #1c3654}
+.tape li b{color:#fff;font-weight:600}
+.tape li i{font-style:normal;color:var(--green)}
+@keyframes tape{to{transform:translateX(-50%)}}
+@media(max-width:1060px){
+.burger{display:inline-flex;align-items:center}
+.nav .wrap{flex-wrap:wrap}
+.menu{display:none;order:3;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 0}
+.menu.open{display:flex}
+.menu a,.more summary{padding:12px 4px;border-bottom:1px solid var(--line)}
+.more .drop{position:static;box-shadow:none;border:0;padding:0 0 0 14px}
+.nav .join{display:none}
+}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<a class="brand" href="#/" aria-label="UML Finance Society home"><img src="img/logo.png" alt="UMLFS, UMass Lowell Finance Society" width="527" height="161"></a>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Main">
+<a href="#/about">About</a>
+<a href="#/board">Board</a>
+<a href="#/events">Events</a>
+<a href="#/analysts">Analyst Program</a>
+<a href="#/research">Research</a>
+<a href="#/careers">Careers</a>
+<details class="more"><summary>Network</summary><div class="drop">
+<a href="#/visits">Conferences and site visits</a>
+<a href="#/competitions">Competitions</a>
+<a href="#/alumni">Alumni and industry</a>
+<a href="#/partners">Partners and sponsors</a>
+</div></details>
+<a href="#/contact">Contact</a>
+</nav>
+<a class="btn blue join" id="joinTop" href="#">Join the Finance Society</a>
+</div>
+</header>
+<div class="tape" aria-hidden="true"><div class="run"><ul id="tape"></ul><ul id="tape2"></ul></div></div>
+
+<main id="main">
+
+<!-- HOME -->
+<section data-page="home">
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px 56px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p.sub{font-size:20px;color:#c9d8e8;max-width:46ch;margin-top:20px}
+.hero{position:relative}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,var(--blue) 0 62%,var(--green) 62% 100%)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;border-top:1px solid #23405f;padding-top:22px}
+.stats b{display:block;font:900 clamp(26px,3vw,40px)/1 Archivo,sans-serif}
+.stats span{display:block;font:500 11.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#9cb3cc;margin-top:8px}
+.collage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:14px}
+.collage figure{margin:0;position:relative;border-radius:10px;overflow:hidden;background:#13283f}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .a{grid-row:span 2;aspect-ratio:3/4}
+.collage .b,.collage .c{aspect-ratio:4/3.4}
+.cap{position:absolute;left:10px;bottom:10px;font:600 11px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;background:rgba(8,24,40,.86);color:#fff;padding:7px 9px;border-radius:4px}
+.strip{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 32px}
+.strip img{width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line)}
+.firms{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.firms ul{display:flex;flex-wrap:wrap;gap:10px 30px;list-style:none;margin:0;padding:0}
+.firms li{font:800 clamp(17px,1.7vw,22px)/1 Archivo,sans-serif;color:var(--navy)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.collage{max-width:620px}}
+@media(max-width:560px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<div class="band dark hero">
+<div class="wrap">
+<div>
+<div class="kicker">UMass Lowell Finance Society</div>
+<h1>Building the next generation of <em>finance leaders</em></h1>
+<p class="sub">Where students become finance professionals. Speakers from the industry, visits to real firms, an analyst program and the career prep to land the job. Free, student run, every major.</p>
+<div class="cta"><a class="btn go" data-join href="#">Join the Finance Society</a><a class="btn line" href="#/events">Upcoming events</a></div>
+<div class="stats" id="stats"></div>
+</div>
+<div class="collage">
+<figure class="a"><img src="img/workshop-stage.jpg" alt="Two board members leading the LinkedIn workshop" style="object-position:78% 50%"><span class="cap">LinkedIn workshop</span></figure>
+<figure class="b"><img src="img/research/brief-06.jpg" alt="Cover of the UMLFS Weekly Market Brief, Issue 6" style="object-position:50% 0"><span class="cap">Weekly Market Brief</span></figure>
+<figure class="c"><img src="img/research/brief-04.jpg" alt="Cover of the UMLFS Weekly Market Brief, Issue 4" style="object-position:50% 0"><span class="cap">Student research</span></figure>
+</div>
+</div>
+</div>
+
+<div class="band">
+<div class="wrap split reveal">
+<div><div class="kicker">Our mission</div><h2>Every background. One industry.</h2></div>
+<div><p style="font:700 clamp(20px,2vw,26px)/1.4 Archivo,sans-serif;letter-spacing:-.01em">The Finance Society connects students from every academic background to the world of finance. We offer professional development, networking, and mentorship from industry professionals and alumni.</p>
+<p class="muted">Through case competitions, company visits, and real projects, members gain experience they won't get in the classroom alone. Members leave with the knowledge, confidence, and connections to succeed in a competitive industry.</p>
+<a class="btn line sm" href="#/about" style="margin-top:6px">More about us</a></div>
+</div>
+</div>
+
+<div class="band grey">
+<div class="wrap">
+<div class="head reveal"><div><div class="kicker">Upcoming</div><h2>Next on the calendar</h2></div><a class="btn blue" href="#/events">Full calendar</a></div>
+<div class="grid" id="homeUpcoming" style="--min:300px"></div>
+</div>
+</div>
+
+<div class="band">
+<div class="wrap">
+<div class="head reveal"><div><div class="kicker">Fall 2026</div><h2>What we've been doing</h2></div><a class="btn line" href="#/visits">All recaps</a></div>
+<div class="gallery" id="homeGallery"></div>
+</div>
+</div>
+
+<div class="band dark">
+<div class="wrap split reveal">
+<div><div class="kicker">Analyst Program</div><h2>Research like it's your job</h2><p class="lede">Sector teams cover companies, write up the markets each week and pitch stocks to judges at monthly pitch nights starting spring 2027.</p><div class="cta"><a class="btn go" href="#/analysts">How the program works</a></div></div>
+<div><div class="kicker">Research desk</div><h3 style="font-size:26px">The Weekly Market Brief</h3><p class="muted" style="margin-top:10px">Six issues and counting. Student-written notes on equities, rates, credit and the macro calendar. Public issues post to the research page as they're approved.</p><a class="btn line sm" href="#/research" style="margin-top:8px">Read the research</a></div>
+</div>
+</div>
+
+<div class="band">
+<div class="wrap">
+<div class="head reveal"><div><div class="kicker">Leadership</div><h2>Run by students, built to last</h2><p class="lede">Ten students run the club for students. Every board member owns one clear piece of it.</p></div><a class="btn blue" href="#/board">Meet the board</a></div>
+<div class="strip reveal" id="boardStrip"></div>
+<div class="firms reveal"><span class="mono muted">Our board has interned at</span><ul><li>Fidelity</li><li>Deloitte</li><li>The Hanover</li><li>Finsight</li><li>LGA</li><li>Commonwealth</li></ul></div>
+</div>
+</div>
+
+<div class="band grey">
+<div class="wrap split reveal">
+<div><div class="kicker">Industry engagement</div><h2>The industry comes to Lowell. We go to it.</h2></div>
+<div><p class="muted">This year our members heard from people at IntelligentCross, Instinet, Pratt and Whitney and the Manning faculty, and went to Boston Fintech Week at the Federal Reserve Bank of Boston. In February we visit Loomis Sayles.</p>
+<p class="muted">Alumni and professionals can speak, host a visit, judge a pitch night or mentor a student.</p>
+<div class="cta"><a class="btn blue" href="#/alumni">Get involved as an alum</a><a class="btn line" href="#/partners">Partner with us</a></div></div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section data-page="about" hidden>
+<div class="band dark"><div class="wrap"><div class="kicker">About us</div><h1>A finance club for every major</h1><p class="lede">We get UMass Lowell students in front of the people, firms and skills that finance careers are built on.</p></div></div>
+<div class="band"><div class="wrap split">
+<div><div class="kicker">Mission</div><p style="font:700 24px/1.4 Archivo,sans-serif">The Finance Society connects students from every academic background to the world of finance.</p>
+<p class="muted">We offer professional development, networking, and mentorship from industry professionals and alumni. Through case competitions, company visits, and real projects, members gain experience they won't get in the classroom alone. Our alumni and industry network opens doors to internships and full-time roles in investment banking, wealth management, and corporate finance. Members leave with the knowledge, confidence, and connections to succeed in a competitive industry.</p></div>
+<ul class="rows">
+<li><b>Who</b><span>Any UMass Lowell student. Any major, any year, any experience level.</span></li>
+<li><b>Cost</b><span>Free to join and free to attend.</span></li>
+<li><b>Where</b><span>The Manning School of Business and the Bloomberg Terminal room, plus trips to Boston and New York.</span></li>
+<li><b>Advisor</b><span>Prof. Raymond Weicker, Manning School of Business</span></li>
+<li><b>History</b><span>Founded by Michael Rinaldi, UML alum. Part of the Manning School of Business community.</span></li>
+</ul>
+</div></div>
+<div class="band grey"><div class="wrap">
+<div class="kicker">What we cover</div><h2>The whole industry, not one corner</h2>
+<div class="grid" style="--min:220px;margin-top:32px" id="areas"></div>
+</div></div>
+<div class="band"><div class="wrap split">
+<div><div class="kicker">Values</div><h2>How we show up</h2></div>
+<div class="grid" style="--min:220px">
+<div class="card"><span class="mono">01</span><h3>Open door</h3><p>No finance major or experience required. Beginners are who we're built for.</p></div>
+<div class="card"><span class="mono">02</span><h3>Dressed and prepared</h3><p>Navy suit, resume printed, a question ready for every speaker. We represent UMass Lowell.</p></div>
+<div class="card"><span class="mono">03</span><h3>Real work</h3><p>Pitches, research and competitions you can put on a resume and talk about in an interview.</p></div>
+<div class="card"><span class="mono">04</span><h3>Pay it forward</h3><p>Members bring the next class along, and alumni come back to help.</p></div>
+</div>
+</div></div>
+<div class="band dark"><div class="wrap split">
+<div><div class="kicker">Goals for 2027</div><h2>Where we're headed</h2></div>
+<ul class="bullets" style="color:#dce7f2">
+<li>Monthly stock pitch nights judged by people in the industry</li>
+<li>At least one firm visit every semester, open to general members by application</li>
+<li>More alumni speakers in private equity, investment banking and wealth management</li>
+<li>Teams entered in national stock pitch and credit competitions</li>
+<li>A new board picked by the end of February, shadowing the current one through spring</li>
+</ul>
+</div></div>
+</section>
+
+<!-- BOARD -->
+<section data-page="board" hidden>
+<style>
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.p{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.p .face{display:grid;place-items:center;background:var(--paper);padding:26px 26px 18px;position:relative}
+.p .face img,.p .face .ini{width:min(100%,190px);aspect-ratio:1/1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--line)}
+.p .face .ini{display:grid;place-items:center;background:var(--navy);color:#fff;font:900 44px Archivo,sans-serif}
+.p .exp{font-size:14.5px;color:var(--ink);border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
+.p .exp b{display:block;font:600 11px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.an{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin-top:22px}
+.an .ana{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff;display:flex;align-items:center;gap:14px}
+.an .ana img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line)}
+.an .ana span{display:block}
+.an b{display:block;font:800 17px Archivo,sans-serif}
+.p .who{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.p b{font:800 19px/1.2 Archivo,sans-serif}
+.p .role{font:600 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.p p{margin:0;font-size:15.5px;color:var(--soft)}
+.p .li{margin-top:auto;font-weight:700;font-size:15px}
+</style>
+<div class="band dark"><div class="wrap"><div class="kicker">Executive board, 2026 to 2027</div><h1>Meet the e-board</h1><p class="lede">Ten students with experience at Fidelity, Deloitte, The Hanover, Finsight and more. Each one owns a part of the club, so you always know who to ask.</p></div></div>
+<div class="band"><div class="wrap"><div class="people" id="people"></div></div></div>
+<div class="band grey"><div class="wrap"><div class="kicker">Analyst team</div><h2>The research desk</h2><p class="lede">The analysts write the Weekly Market Brief every Monday. <span id="editors"></span></p><div class="an" id="analystList"></div></div></div>
+</section>
+
+<!-- EVENTS -->
+<section data-page="events" hidden>
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:#fff;border:0;padding:10px 16px;font:700 15px "Source Sans 3",sans-serif;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font:600 14px "Source Sans 3",sans-serif;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.ev{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:8px 22px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.ev .dt{font:600 14px/1.5 "IBM Plex Mono",monospace;color:var(--blue);text-transform:uppercase}
+.ev .dt b{display:block;font:900 30px/1 Archivo,sans-serif;color:var(--ink)}
+.ev h3{font-size:21px}
+.ev .meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:15px;color:var(--soft)}
+.ev .meta span::before{content:"\25B2 ";color:var(--green);font-size:10px}
+.ev p{margin:10px 0 0;color:var(--soft);max-width:70ch}
+.ev .acts{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.tagc{display:inline-block;font:600 11px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:4px;background:var(--paper);color:var(--blue);margin-bottom:8px}
+.cal{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.calhead{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--navy);color:#fff}
+.calhead button{background:transparent;border:1px solid #3b5878;color:#fff;border-radius:6px;min-height:36px;padding:0 12px;cursor:pointer;font:700 14px "Source Sans 3",sans-serif}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.calgrid .dn{font:600 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding:8px;border-bottom:1px solid var(--line)}
+.calgrid .c{min-height:96px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;font-size:13px}
+.calgrid .c:nth-child(7n){border-right:0}
+.calgrid .c .n{font:600 12px "IBM Plex Mono",monospace;color:var(--soft)}
+.calgrid .c.x{background:var(--paper)}
+.calgrid .c a{display:block;margin-top:4px;background:var(--blue);color:#fff;border-radius:4px;padding:3px 6px;text-decoration:none;font-weight:600;line-height:1.25}
+.calgrid .c a.past{background:#8e9cab}
+@media(max-width:760px){.ev{grid-template-columns:minmax(0,1fr)}.ev .acts{flex-direction:row;flex-wrap:wrap}.calgrid .c{min-height:64px;font-size:11px}}
+</style>
+<div class="band dark"><div class="wrap"><div class="kicker">Events and calendar</div><h1>Events</h1><p class="lede">Every event is free and open to all majors. Join on CampusGroups to get the invites, and add anything here to your own calendar.</p></div></div>
+<div class="band"><div class="wrap">
+<div class="tools">
+<div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">List</button><button id="vCal" aria-pressed="false">Calendar</button></div>
+<div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+</div>
+<div id="evList"></div>
+<div id="evCal" hidden></div>
+<div class="note" style="margin-top:28px">More spring events are announced on CampusGroups as soon as they're confirmed. Dress code: business professional, a navy suit, for every site visit and conference. Business casual on campus unless the event says otherwise. No suit? Manning students can borrow one free from the Manning Career Closet.</div>
+</div></div>
+</section>
+
+<!-- ANALYSTS -->
+<section data-page="analysts" hidden>
+<div class="band dark"><div class="wrap"><div class="kicker">Analyst Program</div><h1>Learn to research like a professional</h1><p class="lede">A hands-on program where members cover sectors, follow the markets every week and pitch their best ideas to people who do this for a living.</p></div></div>
+<div class="band"><div class="wrap">
+<div class="kicker">Structure</div><h2>How it works</h2>
+<div class="grid" style="--min:240px;margin-top:32px">
+<div class="card"><span class="mono">01 / Teams</span><h3>Sector coverage</h3><p>Analysts join a sector team and follow a set of companies, the news that moves them and how they're valued.</p></div>
+<div class="card"><span class="mono">02 / Weekly</span><h3>Weekly Market Brief</h3><p>Every Monday the team publishes a three page brief on equities, rates, credit, a stock of the week and the week ahead.</p></div>
+<div class="card"><span class="mono">03 / Tools</span><h3>Bloomberg Terminal</h3><p>Analysts pull real data in the Manning Bloomberg room and learn the functions used on the job.</p></div>
+<div class="card"><span class="mono">04 / Monthly</span><h3>Stock pitch nights</h3><p>Starting spring 2027, teams pitch a stock to faculty and industry judges and defend it under questions.</p></div>
+<div class="card"><span class="mono">05 / Present</span><h3>Research presentations</h3><p>Strong work goes to competitions and to the research page once it's approved.</p></div>
+<div class="card"><span class="mono">06 / Grow</span><h3>Professional development</h3><p>Pitch feedback from judges, resume lines that hold up in interviews, and introductions to alumni.</p></div>
+</div>
+</div></div>
+<div class="band grey"><div class="wrap split">
+<div><div class="kicker">Coverage</div><h2>What analysts cover</h2></div>
+<ul class="rows" id="coverage"></ul>
+</div></div>
+<div class="band"><div class="wrap split">
+<div><div class="kicker">Apply</div><h2>How to join the team</h2><p class="lede">No experience needed. We train you.</p></div>
+<ol class="bullets" style="list-style:none">
+<li><b>Join the club on CampusGroups</b> so you get the application when it opens.</li>
+<li><b>Send a short written pitch and your resume.</b> One page on one company you find interesting is enough.</li>
+<li><b>Get placed on a sector team</b> and start writing for the Weekly Market Brief.</li>
+<li><b>Pitch</b> at a monthly pitch night once you're ready.</li>
+<li class="muted" style="font-size:15px">Application dates are posted on CampusGroups each semester.</li>
+</ol>
+</div></div>
+<div class="band"><div class="wrap"><p class="note">The Analyst Program is an educational program. Analysts do not manage money for the club or the university, and nothing they publish is investment advice.</p></div></div>
+</section>
+
+<!-- RESEARCH -->
+<section data-page="research" hidden>
+<style>
+.rtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.rcard{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:box-shadow .2s,transform .2s}
+.rcard:hover{box-shadow:0 14px 30px rgba(8,24,40,.12);transform:translateY(-2px)}
+.rcard .cv{aspect-ratio:4/3;overflow:hidden;background:var(--paper);border-bottom:1px solid var(--line)}
+.rcard .cv img{width:100%;height:auto;display:block}
+.rcard .bd{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rcard h3{font-size:19px;line-height:1.2}
+.rcard p{margin:0;color:var(--soft);font-size:15px}
+.rcard .go{margin-top:auto;font-weight:700;color:var(--blue);font-size:15px}
+.sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;max-width:560px}
+.sub label{font-weight:700;font-size:15px;display:grid;gap:6px}
+</style>
+<div class="band dark"><div class="wrap"><div class="kicker">Newsletter and market insights</div><h1>The research desk</h1><p class="lede">Student-written research and the weekly market newsletter. Equities, fixed income, credit, macro and the industries behind them.</p></div></div>
+<div class="band"><div class="wrap">
+<div class="head"><div><div class="kicker">Archive</div><h2>Latest research</h2></div></div>
+<div class="chips rtabs" id="rtabs" role="group" aria-label="Filter research"></div>
+<div id="rlist"></div>
+</div></div>
+<div class="band grey"><div class="wrap split">
+<div><div class="kicker">Subscribe</div><h2>Get the Weekly Market Brief</h2><p class="lede">Members get every issue through CampusGroups. Not a UML student? Send us your email and we'll add you.</p></div>
+<div><form class="sub" id="subf" novalidate><label for="subem">Email<input id="subem" type="email" autocomplete="email" required></label><button class="btn blue" type="submit">Subscribe</button></form><p id="subnote" class="muted" role="status" style="margin-top:10px;font-size:15px">Opens your email app with the request filled in.</p>
+<div class="cta" style="margin-top:6px"><a class="btn line sm" data-join href="#">Members: join on CampusGroups</a></div></div>
+</div></div>
+<div class="band"><div class="wrap">
+<div class="kicker">Economic calendar</div><h2 style="font-size:32px">What we watch every week</h2>
+<div class="grid" style="--min:200px;margin-top:24px">
+<div class="card"><span class="mono">Monthly</span><h3>Jobs report</h3><p>Payrolls and unemployment, first Friday of most months.</p></div>
+<div class="card"><span class="mono">Monthly</span><h3>CPI and PCE</h3><p>Inflation prints that move rate expectations.</p></div>
+<div class="card"><span class="mono">8 per year</span><h3>FOMC decisions</h3><p>The Fed's rate decisions, statement and press conference.</p></div>
+<div class="card"><span class="mono">Weekly</span><h3>Treasury auctions</h3><p>Demand for government debt across the curve.</p></div>
+<div class="card"><span class="mono">Quarterly</span><h3>Earnings season</h3><p>What companies report and what they guide.</p></div>
+</div>
+<p class="note" style="margin-top:28px">Disclaimer. Everything on this page is written by students for educational purposes. It is not investment advice, a recommendation or an offer to buy or sell any security. The views are the authors' own and not those of UMass Lowell or any employer. Do your own research.</p>
+</div></div>
+</section>
+
+<!-- VISITS -->
+<section data-page="visits" hidden>
+<style>
+.gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.shot{margin:0;grid-column:span 4}
+.shot.wide{grid-column:span 8}
+.shot .ph{border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:var(--paper)}
+.shot.wide .ph{aspect-ratio:16/9.6}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.shot:hover img{transform:scale(1.03)}
+.shot figcaption{padding-top:12px}
+.shot .mono{color:var(--blue)}
+.shot b{display:block;font:800 19px/1.2 Archivo,sans-serif;margin-top:6px}
+.shot span.t{display:block;color:var(--soft);font-size:15.5px;margin-top:4px}
+@media(max-width:900px){.shot,.shot.wide{grid-column:span 12}}
+</style>
+<div class="band dark"><div class="wrap"><div class="kicker">Conferences and company visits</div><h1>We go where finance happens</h1><p class="lede">Site visits and industry conferences in Boston and New York, open to members by application so the seats go to people who'll use them.</p></div></div>
+<div class="band"><div class="wrap">
+<div class="kicker">Next up</div><h2>Confirmed visits</h2>
+<div id="visitNext" style="margin-top:24px"></div>
+</div></div>
+<div class="band grey"><div class="wrap split">
+<div><div class="kicker">How it works</div><h2>Getting a seat</h2></div>
+<ul class="rows">
+<li><b>Apply</b><span>Most trips have limited seats. Apply with your resume when the form opens on CampusGroups.</span></li>
+<li><b>Who gets picked</b><span>Members who've been showing up, students recruiting in that area, and a few underclassmen so the next class learns early.</span></li>
+<li><b>Confirm</b><span>Picks go out with a 48 hour window to confirm, then the waitlist moves up.</span></li>
+<li><b>Dress</b><span>Business professional. A navy suit, white or light blue shirt and dark shoes.</span></li>
+<li><b>Prepare</b><span>Resume printed, LinkedIn updated, a 30 second intro and a question for each speaker. Arrive 15 minutes early and send a thank you within 24 hours.</span></li>
+</ul>
+</div></div>
+<div class="band"><div class="wrap">
+<div class="kicker">Recaps</div><h2>Where we've been</h2>
+<div class="gallery" id="gallery" style="margin-top:32px"></div>
+</div></div>
+</section>
+
+<!-- COMPETITIONS -->
+<section data-page="competitions" hidden>
+<div class="band dark"><div class="wrap"><div class="kicker">Competitions</div><h1>Compete against the best schools</h1><p class="lede">Stock pitch, credit, trading and case competitions. Real judges, real feedback, and a strong line on your resume.</p></div></div>
+<div class="band"><div class="wrap"><div class="grid" id="comps" style="--min:320px"></div></div></div>
+<div class="band grey"><div class="wrap split">
+<div><div class="kicker">Prepare</div><h2>How we get teams ready</h2></div>
+<ul class="bullets">
+<li>Monthly pitch nights are the practice rounds</li>
+<li>Bloomberg Terminal time for data and comps</li>
+<li>Feedback from faculty and alumni before a team submits</li>
+<li>Past pitch decks shared inside the club so new teams start ahead</li>
+</ul>
+</div></div>
+<div class="band"><div class="wrap"><div class="note">Interested in a team? Join on CampusGroups and reach out through the contact page. Deadlines are posted to members as soon as we commit to a competition.</div></div></div>
+</section>
+
+<!-- CAREERS -->
+<section data-page="careers" hidden>
+<style>
+.path{border-top:3px solid var(--navy);padding-top:16px}
+.path p{color:var(--soft);font-size:15.5px;margin:8px 0 0}
+.path .mono{color:var(--blue)}
+.lvl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lvl .card ul{margin:12px 0 0;padding-left:18px;color:var(--soft);font-size:15.5px}
+.lvl .card li{margin-bottom:6px}
+@media(max-width:900px){.lvl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band dark"><div class="wrap"><div class="kicker">Career resources</div><h1>Your path into finance</h1><p class="lede">What each career actually looks like, what to learn first, and how to get the interview.</p></div></div>
+<div class="band"><div class="wrap">
+<div class="kicker">Career pathways</div><h2>Pick a lane, or explore a few</h2>
+<div class="grid" id="paths" style="--min:260px;margin-top:32px;gap:28px 24px"></div>
+</div></div>
+<div class="band grey"><div class="wrap">
+<div class="kicker">By experience level</div><h2>Where to start</h2>
+<div class="lvl" style="margin-top:32px">
+<div class="card"><span class="mono">New to finance</span><h3>Build the base</h3><ul><li>Come to speaker events and ask one question each time</li><li>Read a markets newsletter every morning</li><li>Learn the three financial statements and how they link</li><li>Get Bloomberg Market Concepts done in the Manning Bloomberg room</li><li>Make a LinkedIn and get a headshot at our workshop</li></ul></div>
+<div class="card"><span class="mono">Recruiting</span><h3>Get the interview</h3><ul><li>One page resume with numbers in every bullet</li><li>Reach out to about ten people a week</li><li>Short emails with one ask: a 15 minute call</li><li>No reply in 48 hours? A short polite nudge</li><li>Apply to the analyst program and a competition</li></ul></div>
+<div class="card"><span class="mono">Interview ready</span><h3>Win the offer</h3><ul><li>A tight 60 second story of why finance and why this firm</li><li>Technicals: accounting, valuation, DCF, rates and credit basics</li><li>One stock or bond pitch you can defend</li><li>Know the market today: rates, indices, one recent deal</li><li>Thank you note within 24 hours</li></ul></div>
+</div>
+</div></div>
+<div class="band"><div class="wrap split">
+<div><div class="kicker">Interview prep</div><h2>Technical and behavioral</h2></div>
+<ul class="rows">
+<li><b>Technical</b><span>Walk through the three statements. How a change in depreciation flows through. Enterprise value versus equity value. How a DCF works. What moves bond prices and spreads.</span></li>
+<li><b>Behavioral</b><span>Tell me about yourself. Why finance, why this firm. A time you led, failed or worked through a conflict. Answer with situation, action and result.</span></li>
+<li><b>Markets</b><span>Where the 10 year Treasury and the S&amp;P 500 are, what the Fed did last, and one story you've been following.</span></li>
+<li><b>Networking</b><span>Ask about their day to day, not how to get hired. Keep it to 15 minutes. Follow up.</span></li>
+</ul>
+</div></div>
+<div class="band grey"><div class="wrap">
+<div class="kicker">Tools and links</div><h2>Resources</h2>
+<div class="grid" style="--min:250px;margin-top:28px">
+<a class="card" style="text-decoration:none" href="https://www.uml.edu/career/"><span class="mono">UMass Lowell</span><h3>Career and Co-op Center</h3><p>Resume reviews, mock interviews and the job board.</p></a>
+<div class="card"><span class="mono">Manning School</span><h3>Bloomberg Terminal room</h3><p>Free Terminal access for students. Ask about Bloomberg Market Concepts training.</p></div>
+<div class="card"><span class="mono">Manning School</span><h3>Career Closet</h3><p>Free professional outfits for interviews, conferences and visits. Email manningschoolofbusiness@uml.edu.</p></div>
+<a class="card" style="text-decoration:none" href="https://www.cfainstitute.org/"><span class="mono">CFA Institute</span><h3>CFA program</h3><p>The charter most investment roles respect. Level I is open to final year undergrads.</p></a>
+</div>
+<div class="note" style="margin-top:24px">Members get approved internship and full-time openings through CampusGroups and the Weekly Market Brief.</div>
+</div></div>
+</section>
+
+<!-- ALUMNI -->
+<section data-page="alumni" hidden>
+<div class="band dark"><div class="wrap"><div class="kicker">Alumni and industry network</div><h1>Help the next class get there</h1><p class="lede">Our members are ready to work. Most of what makes this club valuable comes from professionals who give an hour back.</p></div></div>
+<div class="band"><div class="wrap">
+<div class="grid" style="--min:250px">
+<div class="card"><span class="mono">One evening</span><h3>Be a guest speaker</h3><p>A fireside chat or panel on your job, your path and the market. We handle the room, the flyer and the questions.</p></div>
+<div class="card"><span class="mono">Two hours</span><h3>Host a site visit</h3><p>Bring a prepared, dressed group of students to your office for a panel or a floor tour.</p></div>
+<div class="card"><span class="mono">One night a month</span><h3>Judge a pitch night</h3><p>Hear student stock pitches and give the feedback they can't get in class.</p></div>
+<div class="card"><span class="mono">Ongoing</span><h3>Mentor a student</h3><p>A call now and then with a student recruiting in your area.</p></div>
+<div class="card"><span class="mono">Any time</span><h3>Networking events</h3><p>Come meet members at our events and alumni nights.</p></div>
+<div class="card"><span class="mono">Bigger picture</span><h3>Partner with us</h3><p>Support a trip, a competition team or professional development for members.</p></div>
+</div>
+<div class="cta"><a class="btn blue" href="#/contact" data-who="Alum">Tell us how you'd like to help</a></div>
+</div></div>
+</section>
+
+<!-- PARTNERS -->
+<section data-page="partners" hidden>
+<div class="band dark"><div class="wrap"><div class="kicker">Partners and sponsors</div><h1>Reach students before everyone else does</h1><p class="lede">Partner with a club of motivated students from every major at UMass Lowell, a short drive from Boston.</p></div></div>
+<div class="band"><div class="wrap split">
+<div><div class="kicker">Why partner</div><h2>What you get</h2></div>
+<ul class="bullets">
+<li>Early access to students recruiting for internships and full-time roles</li>
+<li>Your firm in front of a room at a speaker event or panel</li>
+<li>A prepared group at your office for a site visit</li>
+<li>Your name on events, trips and competition teams you support</li>
+<li>A direct line to the board for postings and recruiting dates</li>
+</ul>
+</div></div>
+<div class="band grey"><div class="wrap">
+<div class="kicker">Ways to support</div><h2>Where support goes</h2>
+<div class="grid" style="--min:240px;margin-top:28px">
+<div class="card"><h3>Trips</h3><p>Train fare and conference tickets so cost doesn't decide who gets to go.</p></div>
+<div class="card"><h3>Competitions</h3><p>Entry and travel for stock pitch and credit teams.</p></div>
+<div class="card"><h3>Events</h3><p>Food and space for speaker nights and pitch nights.</p></div>
+<div class="card"><h3>Development</h3><p>Headshots, training and certifications for members.</p></div>
+</div>
+<div class="cta"><a class="btn blue" href="#/contact" data-who="Employer or professional">Start a conversation</a></div>
+</div></div>
+</section>
+
+<!-- CONTACT -->
+<section data-page="contact" hidden>
+<style>
+form.cf{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,30px)}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px "Source Sans 3",sans-serif;color:var(--ink);background:#fff;border:1px solid #9fb0c2;border-radius:6px;padding:12px;width:100%}
+textarea{min-height:140px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.copy{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;background:none;border:1px solid var(--line);border-radius:4px;padding:6px 8px;margin-left:8px;cursor:pointer;color:var(--blue)}
+@media(max-width:820px){.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band dark"><div class="wrap"><div class="kicker">Contact</div><h1>Reach out</h1><p class="lede">Students, alumni, employers and other clubs. Send a note and the right person on the board will get back to you.</p></div></div>
+<div class="band grey"><div class="wrap split">
+<ul class="rows">
+<li><b>Email</b><span><span class="addr"></span><button class="copy" type="button" id="copy">Copy</button></span></li>
+<li><b>CampusGroups</b><a id="cgLink" href="#">uml.campusgroups.com/finance</a></li>
+<li><b>LinkedIn</b><a id="liLink" href="#">UML Finance Society</a></li>
+<li><b>Where</b><span>Manning School of Business, UMass Lowell</span></li>
+</ul>
+<form class="cf" id="f" novalidate>
+<div class="row2">
+<label for="nm">Name<input id="nm" autocomplete="name" required></label>
+<label for="em">Email<input id="em" type="email" autocomplete="email" required></label>
+</div>
+<label for="who">I am a<select id="who"><option>UML student</option><option>Alum</option><option>Employer or professional</option><option>Prospective speaker</option><option>Another club or school</option><option>Other</option></select></label>
+<label for="msg">Message<textarea id="msg" required></textarea></label>
+<div><button class="btn blue" type="submit">Write the email</button></div>
+<p id="note" class="muted" role="status" style="margin:0;font-size:15px">This opens your email app with your message filled in. Nothing is sent until you hit send there.</p>
+</form>
+</div></div>
+</section>
+
+</main>
+
+<style>
+footer{background:var(--navy);color:#9fb3c8;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:28px 40px}
+footer .chip{background:#fff;border-radius:8px;padding:10px 14px;display:inline-block}
+footer .chip img{height:44px;width:auto}
+footer h4{margin:0 0 10px;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:#dbe6f1;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .base{grid-column:1/-1;border-top:1px solid #1c3654;padding-top:18px;font:500 12px/1.6 "IBM Plex Mono",monospace;letter-spacing:.04em;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:820px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<footer class="band">
+<div class="wrap">
+<div><span class="chip"><img src="img/logo.png" alt="UMLFS" width="527" height="161"></span><p style="margin-top:16px;max-width:34ch">Where students become finance professionals. A student organization at the University of Massachusetts Lowell.</p></div>
+<div><h4>Club</h4><ul><li><a href="#/about">About</a></li><li><a href="#/board">Board</a></li><li><a href="#/events">Events</a></li><li><a href="#/contact">Contact</a></li></ul></div>
+<div><h4>Programs</h4><ul><li><a href="#/analysts">Analyst Program</a></li><li><a href="#/research">Research</a></li><li><a href="#/competitions">Competitions</a></li><li><a href="#/careers">Careers</a></li></ul></div>
+<div><h4>Connect</h4><ul><li><a data-join href="#">Join on CampusGroups</a></li><li><a id="liFoot" href="#">LinkedIn</a></li><li><a href="#/alumni">Alumni</a></li><li><a href="#/partners">Partners</a></li></ul></div>
+<div class="base"><span>Student research is educational and not investment advice.</span><span id="upd"></span></div>
+</div>
+</footer>
+
+<script>
+{
+const S=window.SITE;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const d0=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const today=new Date();today.setHours(0,0,0,0);
+const t12=t=>{if(!t)return"";let[h,m]=t.split(":").map(Number);const ap=h>=12?"PM":"AM";h=h%12||12;return h+(m?":"+String(m).padStart(2,"0"):"")+" "+ap};
+const when=e=>e.start?`${t12(e.start)} to ${t12(e.end)}`:"";
+const isUp=e=>d0(e.date)>=today;
+const events=[...S.events].sort((a,b)=>a.date.localeCompare(b.date));
+const upcoming=events.filter(isUp), past=events.filter(e=>!isUp(e)).reverse();
+
+// links
+$$("[data-join]").forEach(a=>a.href=S.join);$("#joinTop").href=S.join;
+$("#cgLink").href=S.campusgroups;$("#liLink").href=S.linkedin;$("#liFoot").href=S.linkedin;
+$$(".addr").forEach(x=>x.textContent=S.email);
+$("#upd").textContent="Updated "+S.updated;
+
+// ticker
+const tk=[["Members","500+","Free to join"],...upcoming.map(e=>{const d=d0(e.date);return[e.cat,e.title,MON[d.getMonth()]+" "+d.getDate()]}),["Analyst Program","Monthly pitch nights","Spring 2027"],["Join","uml.campusgroups.com/finance","Any major"]];
+const th=tk.map(([a,b,c])=>`<li><b>${esc(a)}</b> ${esc(b)} <i>&#9650; ${esc(c)}</i></li>`).join("");
+$("#tape").innerHTML=th;$("#tape2").innerHTML=th;
+
+// stats
+$("#stats").innerHTML=S.stats.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+// calendar export
+const pad=n=>String(n).padStart(2,"0");
+const stamp=(date,t)=>date.replaceAll("-","")+(t?"T"+t.replace(":","")+"00":"");
+const nextDay=s=>{const d=d0(s);d.setDate(d.getDate()+1);return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())};
+function gcal(e){const dates=e.start?`${stamp(e.date,e.start)}/${stamp(e.date,e.end||e.start)}`:`${stamp(e.date)}/${nextDay(e.date)}`;
+const q=new URLSearchParams({action:"TEMPLATE",text:e.title+" | UML Finance Society",dates,ctz:"America/New_York",location:e.loc||"",details:(e.details||"")+(e.attire?"\nAttire: "+e.attire:"")});
+return "https://calendar.google.com/calendar/render?"+q.toString()}
+function ics(e){const icsEsc=s=>String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+const dt=e.start?`DTSTART;TZID=America/New_York:${stamp(e.date,e.start)}\r\nDTEND;TZID=America/New_York:${stamp(e.date,e.end||e.start)}`:`DTSTART;VALUE=DATE:${stamp(e.date)}\r\nDTEND;VALUE=DATE:${nextDay(e.date)}`;
+const body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//UMLFS//Site//EN","BEGIN:VEVENT","UID:"+e.id+"@umlfs",`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").slice(0,15)}Z`,dt,"SUMMARY:"+icsEsc(e.title+" | UML Finance Society"),"LOCATION:"+icsEsc(e.loc),"DESCRIPTION:"+icsEsc((e.details||"")+(e.attire?"\nAttire: "+e.attire:"")),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+if(dl){dl.save({filename:e.id+".ics",data:body}).catch(()=>{});return}
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:"text/calendar"}));a.download=e.id+".ics";document.body.append(a);a.click();a.remove()}
+let dl=null;if(window.claude&&window.claude.use){window.claude.use("downloads").then(x=>{dl=x}).catch(()=>{})}
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-ics]");if(b){ev.preventDefault();ics(events.find(e=>e.id===b.dataset.ics))}});
+
+// event rendering
+function evRow(e){const d=d0(e.date),up=isUp(e);
+const meta=[when(e),e.loc,e.attire&&up?"Attire: "+e.attire:""].filter(Boolean).map(m=>`<span>${esc(m)}</span>`).join("");
+const acts=up?`<div class="acts"><a class="btn blue sm" href="${esc(gcal(e))}" target="_blank" rel="noopener">Google Calendar</a><a class="btn line sm" href="#" data-ics="${esc(e.id)}">Apple or Outlook</a></div>`:`<div class="acts"><span class="tagc">Recap</span></div>`;
+return `<article class="ev" id="ev-${esc(e.id)}"><div class="dt">${MON[d.getMonth()]} ${d.getFullYear()}<b>${d.getDate()}</b></div><div><span class="tagc">${esc(e.cat)}</span><h3>${esc(e.title)}</h3><div class="meta">${meta}</div><p>${esc(e.details)}</p>${e.reg&&up?`<p><b>Registration.</b> ${esc(e.reg)}</p>`:""}</div>${acts}</article>`}
+$("#homeUpcoming").innerHTML=upcoming.length?upcoming.slice(0,3).map(e=>{const d=d0(e.date);return `<a class="card" style="text-decoration:none" href="#/events"><span class="mono">${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()} ${esc(e.cat)}</span><h3>${esc(e.title)}</h3><p>${esc([when(e),e.loc].filter(Boolean).join(". "))}</p></a>`}).join("")+`<div class="card" style="background:var(--navy);color:#fff;border-color:var(--navy)"><span class="mono" style="color:var(--green)">Spring 2027</span><h3>More events coming</h3><p style="color:#b9cadb">Speakers, pitch nights and visits post to CampusGroups as they're confirmed.</p><a class="btn go sm" data-join href="${esc(S.join)}" style="margin-top:14px">Get the invites</a></div>`:`<div class="empty">New events are posted on CampusGroups.</div>`;
+
+const cats=["All",...new Set(events.map(e=>e.cat))];let cat="All";
+$("#chips").innerHTML=cats.map(c=>`<button aria-pressed="${c==="All"}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+function drawList(){const f=e=>cat==="All"||e.cat===cat;const u=upcoming.filter(f),p=past.filter(f);
+$("#evList").innerHTML=`<h2 style="font-size:28px;margin-bottom:6px">Upcoming</h2>${u.length?u.map(evRow).join(""):`<div class="empty" style="margin:14px 0">No upcoming ${cat==="All"?"":esc(cat.toLowerCase())+" "}events yet. Check back soon.</div>`}<h2 style="font-size:28px;margin:48px 0 6px">Past events and recaps</h2>${p.length?p.map(evRow).join(""):`<div class="empty">Nothing here yet.</div>`}`}
+let cm=upcoming[0]?d0(upcoming[0].date):new Date();cm=new Date(cm.getFullYear(),cm.getMonth(),1);
+function drawCal(){const y=cm.getFullYear(),m=cm.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+let h=`<div class="cal"><div class="calhead"><button id="cp" aria-label="Previous month">Prev</button><b>${["January","February","March","April","May","June","July","August","September","October","November","December"][m]} ${y}</b><button id="cn" aria-label="Next month">Next</button></div><div class="calgrid">`+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="dn">${d}</div>`).join("");
+for(let i=0;i<first;i++)h+=`<div class="c x"></div>`;
+for(let d=1;d<=days;d++){const ds=`${y}-${pad(m+1)}-${pad(d)}`;const es=events.filter(e=>e.date===ds&&(cat==="All"||e.cat===cat));
+h+=`<div class="c"><span class="n">${d}</span>${es.map(e=>`<a class="${isUp(e)?"":"past"}" href="#/events" data-goto="${esc(e.id)}">${esc(e.title)}</a>`).join("")}</div>`}
+const tail=(7-(first+days)%7)%7;for(let i=0;i<tail;i++)h+=`<div class="c x"></div>`;
+$("#evCal").innerHTML=h+"</div></div>";
+$("#cp").onclick=()=>{cm=new Date(y,m-1,1);drawCal()};$("#cn").onclick=()=>{cm=new Date(y,m+1,1);drawCal()}}
+$("#chips").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;cat=b.dataset.c;$$("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawList();drawCal()});
+const setView=v=>{$("#vList").setAttribute("aria-pressed",v==="l");$("#vCal").setAttribute("aria-pressed",v==="c");$("#evList").hidden=v!=="l";$("#evCal").hidden=v!=="c"};
+$("#vList").onclick=()=>setView("l");$("#vCal").onclick=()=>setView("c");
+document.addEventListener("click",ev=>{const a=ev.target.closest("[data-goto]");if(a){ev.preventDefault();setView("l");cat="All";$$("#chips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="All"));drawList();document.getElementById("ev-"+a.dataset.goto)?.scrollIntoView({behavior:"smooth"})}});
+drawList();drawCal();
+
+// galleries
+const shots=[
+["wide","img/fireside.jpg","Nov 19, 2026","The Future of Trading on Wall Street","A fireside chat on 24 hour trading with Jimmy McGrail and Anthony Fortunato.","50% 60%"],
+["","img/workshop-stage.jpg","Oct 28, 2026","LinkedIn Workshop","Live profile reviews and free headshots.",""],
+["","img/workshop-room.jpg","Oct 28, 2026","In the room","Held in the Pulichino Tong Business Center.",""],
+["","img/research/brief-06.jpg","Nov 23, 2026","Weekly Market Brief","Issue 6 from the analyst team.","50% 0"],
+["","img/research/case-01.jpg","Oct 26, 2026","Case Challenge 1","Is RXO worth the takeover premium?","50% 0"]];
+const gh=shots.map(([w,src,d,t,s,pos])=>`<figure class="shot ${w} reveal"><div class="ph"><img src="${src}" alt="${esc(t)}, ${esc(s)}" loading="lazy"${pos?` style="object-position:${pos}"`:""}></div><figcaption><span class="mono">${d}</span><b>${esc(t)}</b><span class="t">${esc(s)}</span></figcaption></figure>`).join("");
+$("#gallery").innerHTML=gh;$("#homeGallery").innerHTML=shots.slice(0,3).map(([w,src,d,t,s,pos],i)=>`<figure class="shot reveal"><div class="ph"><img src="${src}" alt="${esc(t)}" loading="lazy"${pos?` style="object-position:${pos}"`:""}></div><figcaption><span class="mono">${d}</span><b>${esc(t)}</b><span class="t">${esc(s)}</span></figcaption></figure>`).join("");
+$("#homeGallery").className="gallery";
+const nv=upcoming.filter(e=>e.cat==="Site visit"||e.cat==="Conference");
+$("#visitNext").innerHTML=nv.length?nv.map(evRow).join(""):`<div class="empty">The next visit is announced on CampusGroups.</div>`;
+
+// board
+const ini=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2);
+$("#people").innerHTML=S.board.map(p=>`<article class="p"><div class="face">${p.photo?`<img src="${esc(p.photo)}" alt="Headshot of ${esc(p.name)}" loading="lazy">`:`<span class="ini" aria-hidden="true">${esc(ini(p.name))}</span>`}</div><div class="who"><span class="role">${esc(p.role)}${p.year?" &middot; Class of "+esc(p.year):""}</span><b>${esc(p.name)}</b><p>${esc(p.owns)}</p>${p.bio?`<p>${esc(p.bio)}</p>`:""}${p.exp?`<div class="exp"><b>Experience</b>${esc(p.exp)}</div>`:""}${p.linkedin?`<a class="li" href="${esc(p.linkedin)}">LinkedIn</a>`:""}</div></article>`).join("");
+$("#analystList").innerHTML=(S.analysts||[]).map(a=>`<div class="ana">${a.photo?`<img src="${esc(a.photo)}" alt="Headshot of ${esc(a.name)}" loading="lazy">`:""}<span><b>${esc(a.name)}</b><span class="mono muted">${esc(a.role)}</span></span></div>`).join("");
+$("#editors").textContent=S.analystEditors?S.analystEditors+".":"";
+$("#boardStrip").innerHTML=S.board.filter(p=>p.photo).map(p=>`<img src="${esc(p.photo)}" alt="${esc(p.name)}, ${esc(p.role)}" title="${esc(p.name)}, ${esc(p.role)}" loading="lazy">`).join("");
+
+// areas, coverage
+const areas=[["Investment banking","Advising on mergers and raising capital"],["Asset management","Running money for funds and institutions"],["Fixed income and credit","Bonds, ratings and credit research"],["Private equity and VC","Buying and backing private companies"],["Wealth management","Planning and investing for families"],["Corporate finance","Running the numbers inside a company"],["Sales and trading","Making markets and executing trades"],["Fintech","Where technology meets markets"],["Financial literacy","Money skills every student needs"]];
+$("#areas").innerHTML=areas.map(([a,b],i)=>`<div class="card"><span class="mono">${pad(i+1)}</span><h3>${a}</h3><p>${b}</p></div>`).join("");
+$("#coverage").innerHTML=[["Equities","Company research, valuation and stock pitches"],["Fixed income","Rates, the Treasury curve and new bond issuance"],["Credit","Company debt, spreads and ratings"],["Macro","The Fed, inflation, jobs and the economic calendar"],["Industries","Sector teams across the market"]].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join("");
+
+// research
+const rcats=["All",...new Set(S.research.map(x=>x.cat))];let rc="All";
+$("#rtabs").innerHTML=rcats.map(c=>`<button aria-pressed="${c==="All"}" data-c="${c}">${c}</button>`).join("");
+function drawR(){const r=S.research.filter(x=>rc==="All"||x.cat===rc);
+$("#rlist").innerHTML=r.length?`<div class="rgrid">${r.map(x=>`<a class="rcard" href="${esc(S.linkedinDocs)}" target="_blank" rel="noopener"><div class="cv"><img src="${esc(x.img)}" alt="Cover of ${esc(x.issue)}: ${esc(x.title)}" loading="lazy"></div><div class="bd"><span class="mono" style="color:var(--blue)">${esc(x.issue)} &middot; ${esc(x.date)}</span><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p><span class="mono muted">${esc(x.week)}</span><span class="go">Read the full ${x.cat==="Newsletter"?"brief":"case"} on LinkedIn &rarr;</span></div></a>`).join("")}</div>`:`<div class="empty">Nothing here yet.</div>`}
+$("#rtabs").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;rc=b.dataset.c;$$("#rtabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawR()});drawR();
+$("#subf").addEventListener("submit",ev=>{ev.preventDefault();const em=$("#subem").value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){$("#subnote").textContent="Enter a valid email first.";return}
+location.href=`mailto:${S.email}?subject=${encodeURIComponent("Subscribe me to the UMLFS Weekly Market Brief")}&body=${encodeURIComponent("Please add "+em+" to the Weekly Market Brief.")}`;$("#subnote").textContent="Opening your email app. Hit send to finish."});
+
+// competitions
+$("#comps").innerHTML=S.competitions.map(c=>`<div class="card"><span class="mono">${esc(c.when)}</span><h3>${esc(c.name)}</h3><p>${esc(c.what)}</p><p><b style="color:var(--ink)">Who can enter.</b> ${esc(c.who)}</p>${c.note?`<p style="color:var(--green-d);font-weight:700">${esc(c.note)}</p>`:""}</div>`).join("");
+
+// career paths
+const paths=[["Investment banking","Analysts build models and pitch books for mergers and capital raises.","Accounting, valuation, Excel"],["Asset management","Research and portfolio teams decide what a fund owns.","Equity and credit research, writing"],["Fixed income and credit","Analysts and traders cover bonds, spreads and new issues.","Rates, credit analysis, Bloomberg"],["Private equity and VC","Investors buy or back private companies and help them grow.","Modeling, deal judgment"],["Wealth management","Advisors plan and invest for families and individuals.","Client skills, planning, markets"],["Corporate finance","Teams inside companies run budgets, forecasts and capital plans.","Accounting, FP&A, Excel"],["Sales and trading","Desks make markets and execute for clients in real time.","Markets knowledge, speed, communication"],["Fintech","Companies building the tools and markets of the future.","Data, product, coding"]];
+$("#paths").innerHTML=paths.map(([a,b,c])=>`<div class="path"><h3>${esc(a)}</h3><p>${esc(b)}</p><p class="mono" style="margin-top:10px">Learn: ${esc(c)}</p></div>`).join("");
+
+// contact
+const note=$("#note");
+$("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(S.email);$("#copy").textContent="Copied"}catch(e){$("#copy").textContent="Select it"}});
+$("#f").addEventListener("submit",ev=>{ev.preventDefault();const nm=$("#nm").value.trim(),em=$("#em").value.trim(),who=$("#who").value,msg=$("#msg").value.trim();
+if(!nm||!em||!msg){note.textContent="Add your name, email and a message first.";return}
+note.textContent="Opening your email app. If nothing opens, email "+S.email+".";
+location.href=`mailto:${S.email}?subject=${encodeURIComponent("Finance Society: message from "+nm+", "+who)}&body=${encodeURIComponent(msg+"\n\n"+nm+"\n"+em+"\n"+who)}`});
+document.addEventListener("click",ev=>{const a=ev.target.closest("[data-who]");if(a){$("#who").value=a.dataset.who}});
+
+// router
+const titles={home:"UML Finance Society",about:"About",board:"Board",events:"Events",analysts:"Analyst Program",research:"Research",visits:"Conferences and Site Visits",competitions:"Competitions",careers:"Career Resources",alumni:"Alumni and Industry",partners:"Partners and Sponsors",contact:"Contact"};
+function route(){const k=(location.hash.match(/^#\/([a-z]+)/)||[])[1]||"home";const page=titles[k]?k:"home";
+$$("[data-page]").forEach(s=>s.hidden=s.dataset.page!==page);
+$$(".menu a").forEach(a=>a.getAttribute("href")==="#/"+page?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+document.title=page==="home"?titles.home:titles[page]+" | UML Finance Society";
+$("#menu").classList.remove("open");$("#burger").setAttribute("aria-expanded","false");$$(".more").forEach(d=>d.open=false);
+window.scrollTo(0,0);observe()}
+window.addEventListener("hashchange",route);
+$("#burger").onclick=()=>{const o=$("#menu").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
+
+// reveal
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12}):null;
+function observe(){$$(".reveal:not(.in)").forEach(el=>io?io.observe(el):el.classList.add("in"))}
+route();
+}
+</script>
+</body>
+</html>
