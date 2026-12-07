@@ -10,11 +10,11 @@ window.SITE = {
   linkedin: "https://www.linkedin.com/company/finance-society-uml/",
   linkedinDocs: "https://www.linkedin.com/company/finance-society-uml/posts/?feedView=documents",
 
+  /* [number, label, icon]. "auto" counts the newsletters in the research list below. Icons: people, calendar, chart */
   stats: [
-    ["500+", "Members on CampusGroups"],
-    ["7", "Events and trips, fall 2026"],
-    ["10", "Students on the e-board"],
-    ["$0", "To join, any major"]
+    ["500+", "Members", "people"],
+    ["7", "Events and trips this fall", "calendar"],
+    ["auto", "Weekly Market Briefs", "chart"]
   ],
 
   /* Official 2026-2027 executive board, as announced in the Meet the E-Board post.
