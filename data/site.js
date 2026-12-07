@@ -10,10 +10,13 @@ window.SITE = {
   linkedin: "https://www.linkedin.com/company/finance-society-uml/",
   linkedinDocs: "https://www.linkedin.com/company/finance-society-uml/posts/?feedView=documents",
 
-  /* [number, label, icon]. "auto" counts the newsletters in the research list below. Icons: people, calendar, chart */
+  /* Fall semester window used to count "Events and trips this fall". Update each semester. */
+  semester: ["2026-08-01", "2026-12-31"],
+
+  /* [number, label, icon]. "autoEvents" counts events in the semester window above. "auto" counts the newsletters in the research list below. Icons: people, calendar, chart */
   stats: [
     ["500+", "Members", "people"],
-    ["7", "Events and trips this fall", "calendar"],
+    ["autoEvents", "Events and trips this fall", "calendar"],
     ["auto", "Weekly Market Briefs", "chart"]
   ],
 
@@ -64,12 +67,16 @@ window.SITE = {
       details: "A panel of four and a tour of the sales and trading floor at one of Boston's biggest fixed income and equity managers. About 15 seats are open to members by application, with a resume. Applications open Jan 19 and close Jan 30. We take the commuter rail from Lowell around 8 AM.",
       reg: "Application opens Jan 19. The link goes out on CampusGroups.", status: "upcoming" },
 
+    { id: "roast-2026", title: "Resume Roast", date: "2026-09-14", cat: "Workshop", loc: "UMass Lowell",
+      details: "Live resume reviews with the Accounting Society and the Career and Co-op Center.", status: "past" },
     { id: "babylon-2026", title: "From Gold to Tokens", date: "2026-09-21", cat: "Speaker", loc: "UMass Lowell",
       details: "Prof. Ravi Jain, CFA, on The Richest Man in Babylon and how wealth and markets have changed. With the Donahue Center for Business Ethics.", status: "past" },
     { id: "bftw-2026", title: "Boston Fintech Week", date: "2026-09-22", cat: "Conference", loc: "Federal Reserve Bank of Boston",
       details: "Members went to the Fintech Sandbox student career and networking day at the Boston Fed.", status: "past" },
+    { id: "fintech-thinks-2026", title: "Fintech That Thinks Career Summit", date: "2026-09-25", cat: "Conference", loc: "Federal Reserve Bank of Boston",
+      details: "A student career and networking summit at the Boston Fed. The Dean's Office ran a bus for members.", status: "past" },
     { id: "kinsley-2026", title: "Develop Your Corporate Financial Acumen", date: "2026-10-01", cat: "Speaker", loc: "UMass Lowell",
-      details: "Kim Kinsley of Pratt and Whitney on corporate finance. With the Rist DifferenceMaker Institute.", status: "past" },
+      details: "Kim Kinsley of Pratt and Whitney on corporate finance. With the Shah Academy and the Rist DifferenceMaker Institute.", status: "past" },
     { id: "linkedin-2026", title: "LinkedIn Workshop", date: "2026-10-28", cat: "Workshop", loc: "Pulichino Tong Business Center",
       details: "Live LinkedIn profile reviews and free headshots. With the Real Estate Network Association.", status: "past",
       photo: "img/workshop-stage.jpg" },
@@ -78,6 +85,36 @@ window.SITE = {
       photo: "img/fireside.jpg" },
     { id: "ai-2026", title: "AI Portfolio Builder Workshop", date: "2026-12-02", cat: "Workshop", loc: "UMass Lowell",
       details: "Building portfolios with AI tools, plus a holiday potluck with other clubs.", status: "past" }
+  ],
+
+  /* Firms the CLUB has a real tie to. Only add a firm here if it spoke at, hosted, or ran something
+     with the club, or a current board member interned there. Personal networking contacts don't count. */
+  connections: [
+    { name: "Loomis Sayles", logo: "img/logos/loomis-sayles.svg", tag: "Site visit, Feb 2027", group: "industry" },
+    { name: "Federal Reserve Bank of Boston", logo: "img/logos/boston-fed.svg", tag: "Boston Fintech Week", group: "industry" },
+    { name: "Fintech Sandbox", logo: "img/logos/fintech-sandbox.svg", tag: "Boston Fintech Week", group: "industry" },
+    { name: "IntelligentCross", logo: "img/logos/intelligentcross.png", tag: "Speaker, Nov 2026", group: "industry" },
+    { name: "Instinet", logo: "img/logos/instinet.svg", tag: "Speakers, 2024 and 2026", group: "industry" },
+    { name: "Pratt & Whitney", logo: "img/logos/pratt-whitney.svg", tag: "Speaker, Oct 2026", group: "industry" },
+    { name: "Bloomberg", logo: "img/logos/bloomberg.svg", tag: "Global Trading Challenge", group: "industry" },
+    { name: "Cboe Global Markets", logo: "img/logos/cboe.svg", tag: "Trading floor tour, 2022", group: "industry" },
+    { name: "Fidelity Investments", logo: "img/logos/fidelity.svg", tag: "Board internship", group: "board" },
+    { name: "Deloitte", logo: "img/logos/deloitte.svg", tag: "Board internship", group: "board" },
+    { name: "The Hanover Insurance Group", logo: "img/logos/hanover.svg", tag: "Board internship", group: "board" },
+    { name: "Finsight", logo: "img/logos/finsight.svg", tag: "Board internship", group: "board" }
+  ],
+
+  /* Club history. Every line has a public source or is the club's own record. */
+  history: [
+    { when: "Oct 2022", title: "Chicago and the Cboe trading floor", text: "Members went to the SMIFC student investment conference in Chicago with the Real Estate Network Association and toured the Cboe Global Markets trading floor.",
+      link: "https://www.uml.edu/news/stories/2022/finance-students-attend-smifc-conference.aspx", src: "UML News" },
+    { when: "Early 2024", title: "Alumni fireside chat", text: "Co-hosted with the International Business Association. About 50 students heard alumni Lorna Boucher of Imperative Execution and Roma Aurora of Instinet.",
+      link: "https://www.uml.edu/news/stories/2024/business-alumni-share-career-advice.aspx", src: "UML News" },
+    { when: "Apr 2026", title: "A rebuilt e-board", text: "A new board took over and rebuilt the club around speakers, firm visits and research." },
+    { when: "Sept 2026", title: "Boston Fintech Week", text: "Members went to the Fintech Sandbox day and the Fintech That Thinks career summit at the Federal Reserve Bank of Boston." },
+    { when: "Fall 2026", title: "500+ members", text: "Membership passed 500, up more than 200 since April. The analyst team launched the Weekly Market Brief." },
+    { when: "Nov 2026", title: "Wall Street comes to Lowell", text: "Managing directors from IntelligentCross and Instinet led a fireside chat on 24 hour trading." },
+    { when: "Feb 2027", title: "Loomis Sayles", text: "Our first firm visit of 2027: a panel and the sales and trading floor at One Financial Center." }
   ],
 
   /* Research and newsletter archive. Add an entry when a piece is approved for public release. */
