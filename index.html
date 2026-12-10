@@ -146,6 +146,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div></div>
 <div class="dd"><button class="ddb" type="button" aria-expanded="false">Network</button><div class="drop">
 <a href="#/alumni">Alumni and industry</a>
+<a href="#/alumni/speakers">Past speakers</a>
 <a href="#/partners">Partners and sponsors</a>
 <a href="#/support">Support the club</a>
 </div></div>
@@ -185,6 +186,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .logos ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .logos li{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:150px;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;padding:24px 18px 16px;text-align:center}
 .logos img{max-width:min(78%,210px);max-height:52px;width:auto;height:auto;object-fit:contain}
+.logos li.txt{min-height:92px;grid-template-rows:1fr;padding:18px 14px}
+.logos li.txt b{font:400 19px/1.25 var(--disp);letter-spacing:.02em}
 .logos li span{font-size:13.5px;color:var(--soft);letter-spacing:.04em;margin-top:14px}
 .prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 44px;margin-top:56px;text-align:center}
 .prog h3{font-size:clamp(22px,2.2vw,28px)}
@@ -250,6 +253,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <p class="lede ctr" style="text-align:center;margin-inline:auto">Firms that have spoken to our members, hosted us, or trained the students who run this club.</p>
 <div class="logos"><span class="mono">Speakers, visits and conferences</span><ul id="logosIndustry"></ul></div>
 <div class="logos"><span class="mono">Where our board has interned</span><ul id="logosBoard"></ul></div>
+<div class="logos" id="logosLeadersWrap" hidden><span class="mono">Where past club leaders work now</span><ul id="logosLeaders"></ul></div>
+<div class="logos" id="logosAlumniWrap" hidden><span class="mono">Where UMass Lowell finance alumni work</span><ul id="logosAlumni"></ul></div>
 <p style="text-align:center;margin-top:26px"><a class="btn line" href="#/about/history">Our history</a></p></div>
 </div>
 </div>
@@ -554,6 +559,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <!-- COMPETITIONS -->
 <section data-page="competitions" hidden>
 <div class="band pagehead"><div class="wrap"><div class="kicker">Competitions</div><h1>Compete against the best schools</h1><p class="lede">Stock pitch, credit, trading and case competitions. Real judges, real feedback, and a strong line on your resume.</p></div></div>
+<div class="band grey" id="wins" hidden><div class="wrap"><div class="kicker">Track record</div><h2>Manning School finance wins</h2><p class="lede">Results from Manning School of Business finance teams, the bench our members compete from.</p><div class="grid" id="winList" style="--min:300px;margin-top:28px"></div></div></div>
 <div class="band"><div class="wrap"><div class="grid" id="comps" style="--min:320px"></div></div></div>
 <div class="band grey"><div class="wrap split">
 <div><div class="kicker">Prepare</div><h2>How we get teams ready</h2></div>
@@ -625,6 +631,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="card"><span class="mono">Bigger picture</span><h3>Support the club</h3><p>Help with a trip, a competition team or professional development for members. <a href="#/support">Ways to get involved</a></p></div>
 </div>
 <div class="cta"><a class="btn blue" href="#/contact" data-who="Alum">Tell us how you'd like to help</a></div>
+</div></div>
+<div class="band dark" id="speakers" hidden><div class="wrap">
+<style>
+.spk{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 36px}
+.spk li{padding:16px 0;border-bottom:1px solid #24405e}
+.spk b{display:block;font:400 19px/1.25 var(--disp);letter-spacing:.02em}
+.spk span{display:block;color:#c2d1e0;font-size:16px;margin-top:2px}
+.spk i{display:block;font:700 12px/1.4 var(--text);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-top:6px}
+</style>
+<div class="kicker">Past speakers</div><h2>Who has been in the room</h2>
+<p class="lede">Professionals and alumni who have spoken to our members.</p>
+<ul class="spk" id="spkList"></ul>
 </div></div>
 </section>
 
@@ -763,8 +781,9 @@ const ICON={people:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" 
 const nBriefs=S.research.filter(x=>x.cat==="Newsletter").length;
 const [sw0,sw1]=S.semester||["",""];const nEv=S.events.filter(e=>e.date>=sw0&&e.date<=sw1).length;
 $("#stats").innerHTML=S.stats.map(([b,t,ic])=>`<div>${ICON[ic]||""}<b>${esc(b==="auto"?nBriefs:b==="autoEvents"?nEv:b)}</b><span>${esc(t)}</span></div>`).join("");
-const lg=g=>(S.connections||[]).filter(c=>c.group===g).map(c=>`<li><img src="${esc(c.logo)}" alt="${esc(c.name)}" loading="lazy"><span>${esc(c.tag)}</span></li>`).join("");
+const lg=g=>(S.connections||[]).filter(c=>c.group===g).map(c=>c.logo?`<li><img src="${esc(c.logo)}" alt="${esc(c.name)}" loading="lazy"><span>${esc(c.tag)}</span></li>`:`<li class="txt"><b>${esc(c.name)}</b></li>`).join("");
 $("#logosIndustry").innerHTML=lg("industry");$("#logosBoard").innerHTML=lg("board");
+["Leaders","Alumni"].forEach(k=>{const h=lg(k.toLowerCase());if(h){$("#logos"+k).innerHTML=h;$("#logos"+k+"Wrap").hidden=false}});
 $("#historyList").innerHTML=(S.history||[]).map(h=>`<li><div class="w">${esc(h.when)}</div><h3>${esc(h.title)}</h3><p>${esc(h.text)}${h.link?` <a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.src||"Source")} &rarr;</a>`:""}</p></li>`).join("");
 
 // calendar export
@@ -848,6 +867,9 @@ $("#rtabs").addEventListener("click",ev=>{const b=ev.target.closest("button");if
 $("#subf").addEventListener("submit",ev=>{ev.preventDefault();const em=$("#subem").value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){$("#subnote").textContent="Enter a valid email first.";return}
 location.href=`mailto:${S.email}?subject=${encodeURIComponent("Subscribe me to the UMLFS Weekly Market Brief")}&body=${encodeURIComponent("Please add "+em+" to the Weekly Market Brief.")}`;$("#subnote").textContent="Opening your email app. Hit send to finish."});
 
+// speakers, wins
+if((S.speakers||[]).length){$("#speakers").hidden=false;$("#spkList").innerHTML=S.speakers.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(x.firm)}</span><i>${esc(x.when)}</i></li>`).join("")}
+if((S.wins||[]).length){$("#wins").hidden=false;$("#winList").innerHTML=S.wins.map(w=>`<div class="card"><span class="mono">${esc(w.when)}</span><h3>${esc(w.title)}</h3><p>${esc(w.text)}${w.link?` <a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(w.src||"Source")} &rarr;</a>`:""}</p></div>`).join("")}
 // competitions
 $("#comps").innerHTML=S.competitions.map(c=>`<div class="card"><span class="mono">${esc(c.when)}</span><h3>${esc(c.name)}</h3><p>${esc(c.what)}</p><p><b style="color:var(--ink)">Who can enter.</b> ${esc(c.who)}</p>${c.note?`<p style="color:var(--green-d);font-weight:700">${esc(c.note)}</p>`:""}</div>`).join("");
 

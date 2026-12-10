@@ -103,7 +103,54 @@ window.SITE = {
     { name: "Fidelity Investments", logo: "img/logos/fidelity.svg", tag: "Board internship", group: "board" },
     { name: "Deloitte", logo: "img/logos/deloitte.svg", tag: "Board internship", group: "board" },
     { name: "The Hanover Insurance Group", logo: "img/logos/hanover.svg", tag: "Board internship", group: "board" },
-    { name: "Finsight", logo: "img/logos/finsight.svg", tag: "Board internship", group: "board" }
+    { name: "Finsight", logo: "img/logos/finsight.svg", tag: "Board internship", group: "board" },
+    /* Text-only tiles, no logo needed. "leaders": where past club presidents and founders work now.
+       "alumni": firms where UMass Lowell finance alumni work, from alumni speakers and public LinkedIn profiles. */
+    { name: "Wells Fargo", group: "leaders" },
+    { name: "Brown Brothers Harriman", group: "leaders" },
+    { name: "Edward Jones", group: "leaders" },
+    { name: "DeCypher Financials", group: "leaders" },
+    { name: "J.P. Morgan Private Bank", group: "alumni" },
+    { name: "Natixis Investment Managers", group: "alumni" },
+    { name: "Loomis Sayles", group: "alumni" },
+    { name: "Morgan Stanley", group: "alumni" },
+    { name: "Bank of America", group: "alumni" },
+    { name: "Citi", group: "alumni" },
+    { name: "BNY", group: "alumni" },
+    { name: "Moody's", group: "alumni" },
+    { name: "UBS", group: "alumni" },
+    { name: "MFS", group: "alumni" },
+    { name: "RBC", group: "alumni" },
+    { name: "Franklin Templeton", group: "alumni" }
+  ],
+
+  /* Past speakers wall on the Alumni page. Every line comes from a public club or UML post. Newest first. */
+  speakers: [
+    { name: "Jimmy McGrail", firm: "IntelligentCross", when: "Nov 2026" },
+    { name: "Anthony Fortunato", firm: "Instinet", when: "Nov 2026" },
+    { name: "Kim Kinsley", firm: "Pratt and Whitney", when: "Oct 2026" },
+    { name: "Prof. Ravi Jain, CFA", firm: "Manning School of Business", when: "Sept 2026" },
+    { name: "Brendan Stamm", firm: "Liberty Mutual Insurance", when: "Mar 2026" },
+    { name: "Kerri Borges", firm: "Rockland Trust", when: "Mar 2026" },
+    { name: "Bonnie Bate '02", firm: "Natixis Investment Managers", when: "Women in Finance panel, Mar 2026" },
+    { name: "Amie Stevens '07", firm: "J.P. Morgan Private Bank", when: "Women in Finance panel, Mar 2026" },
+    { name: "Annita Tanini '92, '00", firm: "Keros Therapeutics", when: "Women in Finance panel, Mar 2026" },
+    { name: "Darcie Sunnerberg '87", firm: "Loomis, Sayles and Company", when: "Panel moderator, Mar 2026" },
+    { name: "Sean Bridgeo", firm: "CFO, Veson Nautical", when: "Nov 2025" },
+    { name: "Amanda Muldoon", firm: "Dun and Bradstreet", when: "Nov 2025" },
+    { name: "Lauren Todd", firm: "Jeanne D'Arc Credit Union", when: "Oct 2025" },
+    { name: "Lorna Boucher '86", firm: "Imperative Execution", when: "2024" },
+    { name: "Roma Aurora '18, '20", firm: "Instinet", when: "2024" }
+  ],
+
+  /* Manning School finance results, each with a UML source. These are school teams, not club teams. */
+  wins: [
+    { when: "2025", title: "Student Managed Fund champions", text: "UMass Lowell's student-run investment group won the UMass Foundation's annual Student Managed Fund competition.",
+      link: "https://www.uml.edu/msb/departments/finance/news.aspx", src: "UML Finance News" },
+    { when: "2018 and earlier", title: "Five Student Managed Fund titles", text: "From the competition's start in 2008 through 2018, UMass Lowell won it five times and finished second five more.",
+      link: "https://www.uml.edu/News/stories/2019/Student-Managed-Fund-Wins.aspx", src: "UML News" },
+    { when: "2021", title: "Top 8% in the Bloomberg Trading Challenge", text: "Five Manning students finished in the top 8% of nearly 500 teams worldwide in the school's first entry.",
+      link: "https://www.uml.edu/news/stories/2022/manning-students-take-on-bloomberg-trading-challenge.aspx", src: "UML News" }
   ],
 
   /* Club history. Every line has a public source or is the club's own record. */
