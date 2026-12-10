@@ -60,6 +60,11 @@ function login() {
     f.onsubmit = function (e) { e.preventDefault(); b2.disabled = true; call('enter', { email: em.value, code: c.value }).then(function (d) { keep(d.token); start(); }, function (x) { b2.disabled = false; err.textContent = x.error; }); };
   }, function (x) { b.disabled = false; err.textContent = x.error; }); };
   $('#app').append(f); em.focus();
+  call('mode').then(function (d) {
+    if (!d.test || !em.isConnected) return;
+    if (!d.demo.length) return f.prepend(h('div', { class: 'note' }, 'This is the test system. Use pres@example.com. Codes go to the club inbox, umlfinances@gmail.com. Your own email will not work here.'));
+    f.replaceChildren(h('h1', {}, 'Try the test system'), h('p', { class: 'sub' }, 'Pick a person to see what they would see. Everyone and everything here is fake, so click anything. Do not type in real information.'), list(d.demo.map(function (p) { return row(p.title, p.name, h('span', { class: 'tag' }, 'Open'), function (e) { e.currentTarget.disabled = true; call('demo', { email: p.email }).then(function (x) { keep(x.token); start(); }, function (x) { toast(x.error); login(); }); }); }), ''));
+  }, function () {});
 }
 function start() { if (!TOKEN) return login(); call('me').then(function (m) { ME = m; m.people.forEach(function (p) { NAMES[p.email] = p.name; }); frame(); go('home'); }, function (e) { if (TOKEN) $('#app').replaceChildren(h('div', { class: 'pad' }, h('p', { class: 'err' }, e.error), h('button', { class: 'btn', on: start }, 'Try again'))); }); }
 function frame() {
