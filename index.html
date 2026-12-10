@@ -73,7 +73,7 @@ img{display:block;max-width:100%}
 .bullets li::before{content:"";position:absolute;left:0;top:.8em;width:14px;height:1.5px;background:var(--green)}
 .note{border-left:2px solid var(--blue);background:var(--paper);padding:16px 20px;color:var(--soft);font-size:16px}
 .empty{border:1px dashed #b8c4d1;padding:28px;text-align:center;color:var(--soft)}
-.pagehead{background:linear-gradient(rgba(8,24,40,.88),rgba(8,24,40,.93)),url(img/workshop-room.jpg) center/cover;color:#fff;text-align:center;padding-block:clamp(72px,10vw,128px)}
+.pagehead{background:linear-gradient(rgba(8,24,40,.88),rgba(8,24,40,.93)),url(img/header-ticker.jpg) center 18%/cover;color:#fff;text-align:center;padding-block:clamp(72px,10vw,128px)}
 .pagehead .kicker{justify-content:center;color:var(--green)}
 .pagehead .lede{color:#c9d7e5;margin-inline:auto}
 .frame{background:#eef2f6;overflow:hidden}
@@ -169,7 +169,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section data-page="home">
 <style>
 .hero{position:relative;background:var(--navy);color:#fff;min-height:min(86vh,760px);display:grid;align-items:center;overflow:hidden;padding-block:clamp(72px,10vw,120px);padding-inline:max(5vw,18px)}
-.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 45%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,24,40,.96) 0%,rgba(8,24,40,.86) 42%,rgba(8,24,40,.45) 100%)}
 .hero .wrap{position:relative;z-index:1;width:100%}
 .hero h1{max-width:13.5em;font-size:clamp(36px,5.2vw,66px);line-height:1.12}
@@ -226,7 +226,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:560px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}.hero::after{background:linear-gradient(rgba(8,24,40,.84),rgba(8,24,40,.9))}}
 </style>
 <div class="hero">
-<img class="bg" src="img/workshop-room.jpg" alt="" aria-hidden="true">
+<img class="bg" src="img/hero-trading-room.jpg" alt="" aria-hidden="true">
 <div class="wrap">
 <h1>Building the next generation of finance leaders</h1>
 <p>The UMass Lowell Finance Society connects students from every major to the world of finance, with industry speakers, firm visits, an analyst program and real career prep. Free and student run.</p>
@@ -824,8 +824,9 @@ drawList();drawCal();
 const shots=[
 ["wide","img/fireside.jpg","Nov 19, 2026","The Future of Trading on Wall Street","A fireside chat on 24 hour trading with Jimmy McGrail and Anthony Fortunato.","50% 60%"],
 ["","img/fs-trivia.jpg","Dec 7, 2026","Closing the Books Trivia Night","End of semester trivia in Alumni Hall with clubs across campus.","50% 40%"],
-["","img/workshop-stage.jpg","Oct 28, 2026","LinkedIn Workshop","Live profile reviews and free headshots.",""],
-["","img/workshop-room.jpg","Oct 28, 2026","In the room","Held in the Pulichino Tong Business Center.",""],
+["","img/workshop-stage.jpg","Oct 28, 2026","LinkedIn Workshop","Tony Ferriero walks the room through a live profile review.","50% 40%"],
+["","img/workshop-networking.jpg","Oct 28, 2026","Before the workshop","Networking in the Pulichino Tong atrium.","40% 40%"],
+["","img/workshop-room.jpg","Oct 28, 2026","In the trading room","The Bloomberg lab in the Pulichino Tong Business Center.","50% 40%"],
 ["wide","img/fs-fintech-rooftop.jpg","Sept 22, 2026","Boston Fintech Week","The e-board on the roof of the Federal Reserve Bank of Boston at the Fintech Sandbox Innovation Forum.","50% 55%"],
 ["","img/fs-fintech-summit.jpg","Sept 25, 2026","Fintech That Thinks Career Summit","Crack the Fintech Career Code, the student panel at the Boston Fed.","50% 40%"],
 ["","img/fs-fintech-rooftop-2.jpg","Sept 2026","Boston Fintech Week","Another group on the Boston Fed rooftop.","50% 50%"],
