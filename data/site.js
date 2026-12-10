@@ -148,15 +148,15 @@ window.SITE = {
      role, now and photo are optional. The section stays hidden while this list is empty. */
   quotes: [],
 
-  /* Support page and the green promo bar at the top of every page.
-     give: the official UMass Lowell link for gifts to the club account, once the school gives you one. Never a personal Venmo or PayPal.
+  /* Support page and the optional green bar at the top of every page.
+     give: an official UMass Lowell link for the club account, only if the school gives you one. Never a personal Venmo or PayPal.
      store: the merch order link, once there is one.
      Blank give or store shows an "ask us" button that opens the contact form instead.
      promo: one short line for the bar. Blank hides the bar. */
   support: {
     give: "",
     store: "",
-    promo: "Help send members to conferences and site visits this spring."
+    promo: ""
   },
 
   competitions: [
