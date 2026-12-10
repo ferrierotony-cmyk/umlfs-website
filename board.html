@@ -134,7 +134,7 @@ function row(t, d, right, on, left, cls) { return h(on ? 'button' : 'div', { cla
 function list(rows, empty) { return h('div', { class: 'list' }, rows.length ? rows : h('div', { class: 'empty' }, empty)); }
 function copy(text) { function old() { var x = h('textarea', { value: text }); ($('#dlg').open ? $('#dlg') : document.body).append(x); x.select(); var ok = document.execCommand('copy'); x.remove(); toast(ok ? 'Copied' : 'Could not copy. Select the text and copy it.'); } navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text).then(function () { toast('Copied'); }, old) : old(); }
 
-function login() {
+function login(plain) {
   $('#app').replaceChildren(); var em = h('input', { type: 'email', id: 'em', autocomplete: 'email' }), err = h('div', { class: 'err', role: 'alert' }), b = h('button', { class: 'btn main' }, 'Email me a code');
   var f = h('form', { id: 'login' }, logo(), h('h1', {}, 'Board portal'), h('p', { class: 'sub' }, 'Sign in with the email the club has for you. There is no password. We email you a code.'), h('label', { for: 'em' }, 'Email'), em, err, h('div', { class: 'foot' }, b));
   f.onsubmit = function (e) { e.preventDefault(); if (!em.value) return; b.disabled = true; call('code', { email: em.value }).then(function () {
@@ -145,8 +145,8 @@ function login() {
   $('#app').append(f); em.focus();
   call('mode').then(function (d) {
     if (!d.test || !em.isConnected) return;
-    if (!d.demo.length) return f.insertBefore(h('div', { class: 'note warn' }, 'This is the test system. Use pres@example.com. Codes go to the club inbox, umlfinances@gmail.com. Your own email will not work here.'), f.children[2]);
-    f.replaceChildren(logo(), h('h1', {}, 'Try the test system'), h('p', { class: 'sub' }, 'Pick a person to see what they would see. Everyone and everything here is fake, so click anything. Do not type in real information.'), list(d.demo.map(function (p) { return row(p.title, p.name, h('span', { class: 'tag' }, 'Open'), function (e) { e.currentTarget.disabled = true; call('demo', { email: p.email }).then(function (x) { keep(x.token); start(); }, function (x) { toast(x.error); login(); }); }); }), ''));
+    if (!d.demo.length || plain === true) return f.insertBefore(h('div', { class: 'note warn' }, 'This is the test system. Use pres@example.com. Codes go to the club inbox, umlfinances@gmail.com. Your own email will not work here.'), f.children[2]);
+    f.replaceChildren(logo(), h('h1', {}, 'Try the test system'), h('p', { class: 'sub' }, 'Pick a person to see what they would see. Everyone and everything here is fake, so click anything. Do not type in real information.'), list(d.demo.map(function (p) { return row(p.title, p.name, h('span', { class: 'tag' }, 'Open'), function (e) { e.currentTarget.disabled = true; call('demo', { email: p.email }).then(function (x) { keep(x.token); start(); }, function (x) { toast(x.error); login(); }); }); }), ''), h('div', { class: 'foot' }, h('button', { type: 'button', class: 'btn', on: function () { login(true); } }, 'Sign in with a code instead')));
   }, function () {});
 }
 function start() { if (!TOKEN) return login(); call('me').then(function (m) { ME = m; ME.links = ME.links || {}; ME.events = ME.events || []; m.people.forEach(function (p) { NAMES[p.email] = p.name; }); frame(); go('home'); }, function (e) { if (TOKEN) $('#app').replaceChildren(h('div', { class: 'pad' }, h('p', { class: 'err' }, e.error), h('button', { class: 'btn', on: start }, 'Try again'))); }); }
