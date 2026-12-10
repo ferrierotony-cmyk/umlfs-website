@@ -135,6 +135,7 @@ window.SITE = {
     { name: "Kim Kinsley", firm: "Pratt and Whitney, Chairperson of IAE", when: "Oct 2026" },
     { name: "Prof. Ravi Jain, CFA", firm: "Manning School of Business", when: "Sept 2026" },
     { name: "Melda Baran Mergen, CFA, CAIA", firm: "Columbia Threadneedle Investments", when: "Apr 2026" },
+    { name: "Neil Cremin and Vincent Mirasolo", firm: "NewFed Mortgage", when: "Mortgage banking workshop, Apr 2026" },
     { name: "Brendan Stamm", firm: "Liberty Mutual Insurance", when: "Mar 2026" },
     { name: "Kerri Borges", firm: "Rockland Trust", when: "Mar 2026" },
     { name: "Bonnie Bate '02", firm: "Natixis Investment Managers", when: "Feb 2025, Oct 2025 and Mar 2026" },
