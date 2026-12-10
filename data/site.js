@@ -142,6 +142,23 @@ window.SITE = {
       week: "M&A case, level 1", img: "img/research/case-01.jpg" }
   ],
 
+  /* Home page quote carousel: past members and e-board on how the club helped them.
+     Add a quote only after the person approves the exact words, how their name shows, and any photo.
+     Format: { quote: "...", name: "First Last", role: "Class of 2026, Treasurer", now: "Analyst at Firm", photo: "img/quotes/first-last.jpg" }
+     role, now and photo are optional. The section stays hidden while this list is empty. */
+  quotes: [],
+
+  /* Support page and the green promo bar at the top of every page.
+     give: the official UMass Lowell link for gifts to the club account, once the school gives you one. Never a personal Venmo or PayPal.
+     store: the merch order link, once there is one.
+     Blank give or store shows an "ask us" button that opens the contact form instead.
+     promo: one short line for the bar. Blank hides the bar. */
+  support: {
+    give: "",
+    store: "",
+    promo: "Help send members to conferences and site visits this spring."
+  },
+
   competitions: [
     { name: "Bloomberg Global Trading Challenge", what: "Teams run a simulated portfolio on the Bloomberg Terminal against schools around the world.", when: "Fall", who: "Any student. Run at UML by Prof. Weicker.", note: "Members competed in fall 2026." },
     { name: "Stock pitch competitions", what: "Teams of three or four pitch one stock to judges from the industry, at schools around the country.", when: "Spring", who: "Undergrads, any major", note: "" },

@@ -142,12 +142,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="dd"><button class="ddb" type="button" aria-expanded="false">Network</button><div class="drop">
 <a href="#/alumni">Alumni and industry</a>
 <a href="#/partners">Partners and sponsors</a>
+<a href="#/support">Support the club</a>
 </div></div>
 <a href="#/contact">Contact</a>
 </nav>
 <a class="btn blue sm join" id="joinTop" href="#">Join the club</a>
 </div>
 </header>
+<style>
+.promo{background:var(--green);color:var(--navy);text-align:center;font-size:16px;padding:10px max(5vw,18px)}
+.promo a{text-decoration:none;color:inherit}
+.promo b{white-space:nowrap;margin-left:8px;text-decoration:underline;text-underline-offset:3px}
+</style>
+<div class="promo" id="promo" hidden><a href="#/support"><span id="promoText"></span><b>Support the club &rarr;</b></a></div>
 
 <main id="main">
 
@@ -258,6 +265,36 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="wrap reveal">
 <div class="head" style="margin-bottom:0"><h2>Upcoming events</h2><a class="btn line" href="#/events">Full calendar</a></div>
 <div class="upc" id="homeUpcoming"></div>
+</div>
+</div>
+
+<div class="band dark" id="quotesBand" hidden>
+<style>
+.qc{position:relative;max-width:900px;margin:40px auto 0;text-align:center}
+.qs{display:grid}
+.qs figure{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+.qs figure.on{opacity:1;visibility:visible}
+.qs blockquote{margin:0;font:400 clamp(22px,2.6vw,32px)/1.4 var(--disp);color:#fff}
+.qs blockquote::before{content:"\201C";display:block;font-size:72px;line-height:.6;color:var(--green);margin-bottom:18px}
+.qs figcaption{margin-top:26px;display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}
+.qs figcaption img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 25%}
+.qs figcaption b{display:block;font:700 13px/1.4 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.qs figcaption span{display:block;font-size:16px;color:#c2d1e0}
+.qnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:30px}
+.qnav button.ar{width:46px;height:46px;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#fff;cursor:pointer;font:400 20px var(--text)}
+.qnav button.ar:hover{background:#fff;color:var(--navy)}
+.qdots{display:flex;gap:8px}
+.qdots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#3a5878;cursor:pointer}
+.qdots button[aria-current=true]{background:var(--green)}
+</style>
+<div class="wrap reveal">
+<div class="kicker ctr">In their words</div>
+<h2 class="ctr" style="text-align:center">What the club did for them</h2>
+<div class="qc" id="qc" aria-roledescription="carousel" aria-label="Member quotes">
+<div class="qs" id="qs" aria-live="polite"></div>
+<div class="qnav"><button type="button" class="ar" id="qL" aria-label="Previous quote">&#8592;</button><div class="qdots" id="qdots"></div><button type="button" class="ar" id="qR" aria-label="Next quote">&#8594;</button></div>
+</div>
+<p style="text-align:center;margin-top:28px"><a class="btn ghost" id="shareStory" href="#">Share your story</a></p>
 </div>
 </div>
 
@@ -611,6 +648,38 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div></div>
 </section>
 
+<!-- SUPPORT -->
+<section data-page="support" hidden>
+<style>
+.imp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;text-align:center}
+.imp b{display:block;font:400 clamp(44px,5vw,64px)/1 var(--disp);color:var(--blue)}
+.imp span{display:block;font-size:17px;color:var(--soft);margin-top:14px;max-width:26ch;margin-inline:auto}
+.ways .card{display:flex;flex-direction:column}
+.ways .card .btn{margin-top:auto;align-self:flex-start}
+.ways .card p{margin-bottom:22px}
+@media(max-width:820px){.imp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band pagehead"><div class="wrap"><div class="kicker">Support the club</div><h1>Help the next member get in the room</h1><p class="lede">We're free to join and student run. Support from alumni, families and friends is what gets members to conferences, site visits and competitions they couldn't pay for on their own.</p></div></div>
+<div class="band"><div class="wrap">
+<div class="kicker ctr">What support covers</div>
+<div class="imp" style="margin-top:28px">
+<div><b>$50</b><span>Funds the prize for a member case challenge</span></div>
+<div><b>$100</b><span>Sends one member to a Boston industry conference, ticket and bus seat</span></div>
+<div><b>$1,550</b><span>Takes a full group of 15 to a conference for the day</span></div>
+</div>
+</div></div>
+<div class="band grey"><div class="wrap">
+<div class="kicker">Ways to help</div><h2>Pick what fits</h2>
+<div class="grid ways" style="--min:210px;margin-top:28px">
+<div class="card"><span class="mono">Alumni and families</span><h3>Make a gift</h3><p>Any amount goes to the club's UMass Lowell account, never a personal one, and toward trips and events for members.</p><a class="btn blue sm" id="giveBtn" href="#/contact" data-who="Alum" data-msg="I'd like to make a gift to the Finance Society. Please send me how to give.">Give to the club</a></div>
+<div class="card"><span class="mono">Wear it</span><h3>Buy club merch</h3><p>Quarter zips, polos and vests with the Finance Society logo. Every order helps fund the club.</p><a class="btn blue sm" id="storeBtn" href="#/contact" data-who="Other" data-msg="I'd like to order Finance Society merch. What's available and how do I order?">Ask about merch</a></div>
+<div class="card"><span class="mono">Firms</span><h3>Sponsor a trip or event</h3><p>Put your firm's name on a speaker night, a conference trip or a competition team.</p><a class="btn blue sm" href="#/partners">See sponsorship</a></div>
+<div class="card"><span class="mono">Your time</span><h3>Speak or host a visit</h3><p>One evening or two hours at your office means more to a student than you'd think.</p><a class="btn blue sm" href="#/alumni">Get involved</a></div>
+<div class="card"><span class="mono">Free</span><h3>Spread the word</h3><p>Follow us on LinkedIn and share our posts. It helps us land speakers and sponsors.</p><a class="btn blue sm" id="followBtn" href="#" target="_blank" rel="noopener">Follow on LinkedIn</a></div>
+</div>
+</div></div>
+</section>
+
 <!-- CONTACT -->
 <section data-page="contact" hidden>
 <style>
@@ -664,7 +733,7 @@ footer .base{grid-column:1/-1;font-size:13.5px;color:#8ea3b9;display:flex;flex-w
 <div><span class="chip"><img src="img/logo.png" alt="UMLFS" width="527" height="161"></span><p style="margin-top:18px;max-width:34ch">Where students become finance professionals. A student organization at the University of Massachusetts Lowell.</p></div>
 <div class="fn"><h4>Next event</h4><div id="fNext"></div></div>
 <div><h4>Contact</h4><p><a class="addr" href="#"></a></p><p><a id="liFoot" href="#">LinkedIn</a></p><p><a data-join href="#">Join on CampusGroups</a></p></div>
-<nav class="links" aria-label="Footer"><a href="#/about">About</a><a href="#/board">E-board</a><a href="#/events">Events</a><a href="#/analysts">Analyst Program</a><a href="#/research">Research</a><a href="#/visits">Site visits</a><a href="#/competitions">Competitions</a><a href="#/careers">Careers</a><a href="#/alumni">Alumni</a><a href="#/partners">Partners</a><a href="#/contact">Contact</a></nav>
+<nav class="links" aria-label="Footer"><a href="#/about">About</a><a href="#/board">E-board</a><a href="#/events">Events</a><a href="#/analysts">Analyst Program</a><a href="#/research">Research</a><a href="#/visits">Site visits</a><a href="#/competitions">Competitions</a><a href="#/careers">Careers</a><a href="#/alumni">Alumni</a><a href="#/partners">Partners</a><a href="#/support">Support</a><a href="#/contact">Contact</a></nav>
 <div class="base"><span>Student research is educational and not investment advice.</span><span id="upd"></span></div>
 </div>
 </footer>
@@ -786,6 +855,28 @@ $("#comps").innerHTML=S.competitions.map(c=>`<div class="card"><span class="mono
 const paths=[["Investment banking","Analysts build models and pitch books for mergers and capital raises.","Accounting, valuation, Excel"],["Asset management","Research and portfolio teams decide what a fund owns.","Equity and credit research, writing"],["Fixed income and credit","Analysts and traders cover bonds, spreads and new issues.","Rates, credit analysis, Bloomberg"],["Private equity and VC","Investors buy or back private companies and help them grow.","Modeling, deal judgment"],["Wealth management","Advisors plan and invest for families and individuals.","Client skills, planning, markets"],["Corporate finance","Teams inside companies run budgets, forecasts and capital plans.","Accounting, FP&A, Excel"],["Sales and trading","Desks make markets and execute for clients in real time.","Markets knowledge, speed, communication"],["Fintech","Companies building the tools and markets of the future.","Data, product, coding"]];
 $("#paths").innerHTML=paths.map(([a,b,c])=>`<div class="path"><h3>${esc(a)}</h3><p>${esc(b)}</p><p class="mono" style="margin-top:10px">Learn: ${esc(c)}</p></div>`).join("");
 
+// promo, support
+const SP=S.support||{};
+if(SP.promo){$("#promoText").textContent=SP.promo;$("#promo").hidden=false}
+if(SP.give){const g=$("#giveBtn");g.href=SP.give;g.target="_blank";g.rel="noopener";g.removeAttribute("data-who");g.removeAttribute("data-msg")}
+if(SP.store){const g=$("#storeBtn");g.href=SP.store;g.target="_blank";g.rel="noopener";g.textContent="Shop merch";g.removeAttribute("data-who");g.removeAttribute("data-msg")}
+$("#followBtn").href=S.linkedin;
+
+// quotes carousel
+const Q=(S.quotes||[]).filter(q=>q.quote&&q.name);
+$("#shareStory").href=`mailto:${S.email}?subject=${encodeURIComponent("My Finance Society story")}&body=${encodeURIComponent("In two or three sentences, how did the Finance Society help you?\n\n\nName as you want it shown:\nYear and role in the club:\nWhere you are now:\nOK to use my photo: yes or no\n")}`;
+if(Q.length){$("#quotesBand").hidden=false;
+$("#qs").innerHTML=Q.map((q,i)=>`<figure${i?"":" class=\"on\""} aria-hidden="${i?"true":"false"}"><blockquote>${esc(q.quote)}</blockquote><figcaption>${q.photo?`<img src="${esc(q.photo)}" alt="" loading="lazy">`:""}<div><b>${esc(q.name)}</b><span>${esc([q.role,q.now].filter(Boolean).join(". "))}</span></div></figcaption></figure>`).join("");
+$("#qdots").innerHTML=Q.map((q,i)=>`<button type="button" aria-label="Quote ${i+1} of ${Q.length}" aria-current="${i===0}"></button>`).join("");
+let qi=0,qt=null;const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const qgo=n=>{qi=(n+Q.length)%Q.length;$$("#qs figure").forEach((f,i)=>{f.classList.toggle("on",i===qi);f.setAttribute("aria-hidden",i!==qi)});$$("#qdots button").forEach((b,i)=>b.setAttribute("aria-current",i===qi))};
+const qplay=()=>{if(still||Q.length<2)return;clearInterval(qt);qt=setInterval(()=>qgo(qi+1),7000)};
+const qstop=()=>clearInterval(qt);
+$("#qL").onclick=()=>{qgo(qi-1);qplay()};$("#qR").onclick=()=>{qgo(qi+1);qplay()};
+$("#qdots").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;qgo([...b.parentNode.children].indexOf(b));qplay()});
+const qc=$("#qc");qc.addEventListener("mouseenter",qstop);qc.addEventListener("mouseleave",qplay);qc.addEventListener("focusin",qstop);qc.addEventListener("focusout",qplay);
+if(Q.length<2){$(".qnav").hidden=true}qplay()}
+
 // contact
 const note=$("#note");
 $("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(S.email);$("#copy").textContent="Copied"}catch(e){$("#copy").textContent="Select it"}});
@@ -793,10 +884,10 @@ $("#f").addEventListener("submit",ev=>{ev.preventDefault();const nm=$("#nm").val
 if(!nm||!em||!msg){note.textContent="Add your name, email and a message first.";return}
 note.textContent="Opening your email app. If nothing opens, email "+S.email+".";
 location.href=`mailto:${S.email}?subject=${encodeURIComponent("Finance Society: message from "+nm+", "+who)}&body=${encodeURIComponent(msg+"\n\n"+nm+"\n"+em+"\n"+who)}`});
-document.addEventListener("click",ev=>{const a=ev.target.closest("[data-who]");if(a){$("#who").value=a.dataset.who}});
+document.addEventListener("click",ev=>{const a=ev.target.closest("[data-who]");if(a){$("#who").value=a.dataset.who;if(a.dataset.msg)$("#msg").value=a.dataset.msg}});
 
 // router
-const titles={home:"UML Finance Society",about:"About",board:"Board",events:"Events",analysts:"Analyst Program",research:"Research",visits:"Conferences and Site Visits",competitions:"Competitions",careers:"Career Resources",alumni:"Alumni and Industry",partners:"Partners and Sponsors",contact:"Contact"};
+const titles={home:"UML Finance Society",about:"About",board:"Board",events:"Events",analysts:"Analyst Program",research:"Research",visits:"Conferences and Site Visits",competitions:"Competitions",careers:"Career Resources",alumni:"Alumni and Industry",partners:"Partners and Sponsors",support:"Support the Club",contact:"Contact"};
 function route(){const mm=location.hash.match(/^#\/([a-z]+)(?:\/([a-z]+))?/)||[];const k=mm[1]||"home";const page=titles[k]?k:"home";
 $$("[data-page]").forEach(s=>s.hidden=s.dataset.page!==page);
 $$(".menu a").forEach(a=>a.getAttribute("href")==="#/"+page?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
