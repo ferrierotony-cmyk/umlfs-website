@@ -150,7 +150,7 @@ function copy(text) { function old() { var x = h('textarea', { value: text }); (
 
 function login(plain) {
   $('#app').replaceChildren(); var em = h('input', { type: 'email', id: 'em', autocomplete: 'email' }), err = h('div', { class: 'err', role: 'alert' }), b = h('button', { class: 'btn main' }, 'Email me a code');
-  var f = h('form', { id: 'login' }, logo(), h('h1', {}, 'Board portal'), h('p', { class: 'sub' }, 'Sign in with the email the club has for you. There is no password. We email you a code.'), h('label', { for: 'em' }, 'Email'), em, err, h('div', { class: 'foot' }, b));
+  var f = h('form', { id: 'login' }, logo(), h('h1', {}, 'Board portal'), h('p', { class: 'sub' }, 'Sign in with your school email, the one ending in student.uml.edu. There is no password. We email you a 6 digit code. Check junk if it is not there in a minute.'), h('label', { for: 'em' }, 'Email'), em, err, h('div', { class: 'foot' }, b));
   f.onsubmit = function (e) { e.preventDefault(); if (!em.value) return; b.disabled = true; call('code', { email: em.value }).then(function () {
     var c = h('input', { id: 'cd', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 6 }), b2 = h('button', { class: 'btn main' }, 'Sign in');
     f.replaceChildren(logo(), h('h1', {}, 'Check your email'), h('p', { class: 'sub' }, 'If ' + em.value + ' is on the board, a 6 digit code is on its way. Check junk too.'), h('label', { for: 'cd' }, 'Code'), c, err, h('div', { class: 'foot' }, b2, h('button', { type: 'button', class: 'btn', on: login }, 'Start over'))); c.focus();
@@ -172,7 +172,7 @@ function more(open) { var n = $('nav'), b = $('nav .more'); if (!n) return; open
 function frame() {
   var t = ME.tables;
   function b(k, label, ic) { return h('button', { 'data-t': k, on: function () { go(k); } }, ic && icon(ic), h('span', {}, label)); }
-  $('#app').replaceChildren(h('div', {}, ME.env !== 'PRODUCTION' && h('div', { id: 'test' }, 'Test system. Everything here is fake.'),
+  $('#app').replaceChildren(h('div', {}, ME.env !== 'PRODUCTION' ? h('div', { id: 'test' }, 'Test system. Everything here is fake.') : ME.pilot ? h('div', { id: 'test' }, 'Pilot. Real board, real info. Tell Tony what breaks. The public website does not read from here yet.') : null,
     h('header', { class: 'top' }, logo(), h('span', {}, ME.user.name.split(' ')[0] + ', ' + ME.user.title)),
     h('div', { id: 'wrap' }, h('nav', { 'aria-label': 'Sections' }, h('div', { class: 'brand' }, logo(), 'Board portal'),
       h('div', { class: 'tabs' }, b('home', 'Home', 'home'), t.Events && b('Events', 'Events', 'cal'), t.Tasks && b('Tasks', 'Tasks', 'task'), b('approvals', 'Approvals', 'ok'), h('button', { class: 'more', 'aria-expanded': 'false', on: function () { more(); } }, icon('more'), h('span', {}, 'More'))),
