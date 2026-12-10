@@ -110,13 +110,20 @@ function send(m, a, good, bad) {
 var READS = { home: 1, list: 1, money: 1, approvals: 1, health: 1 }, QUIET = { me: 1, boot: 1, bundle: 1, feedback: 1, mode: 1, prompt: 1, agenda: 1, newsletter: 1, audit: 1 };
 function store(key, data) { CACHE[key] = JSON.stringify(data); AT[key] = Date.now(); }
 function warm() { clearTimeout(WARM); WARM = setTimeout(function () { if (!TOKEN) return; var g = GEN; call('bundle').then(function (b) { if (g !== GEN) return; store('home{}', b.home); store('approvals{}', b.approvals); if (b.money) store('money{}', b.money); Object.keys(b.lists).forEach(function (t) { store('list' + JSON.stringify({ table: t }), b.lists[t]); }); }, function () {}); }, 400); }
+function settle(m, a, d) { // after a change: a saved record goes straight into the list on screen. Everything else is fetched again.
+  var key = 'list' + JSON.stringify({ table: a.table }), rows, i;
+  if (m !== 'save' || !d.saved || !CACHE[key]) { CACHE = {}; AT = {}; return; }
+  rows = JSON.parse(CACHE[key]); for (i = 0; i < rows.length; i++) if (rows[i].id === d.saved.id) break;
+  if (i < rows.length) rows[i] = d.saved; else rows.unshift(d.saved);
+  CACHE[key] = JSON.stringify(rows); AT = {};
+}
 function call(m, a) {
   a = a || {}; var key = m + JSON.stringify(a), gen;
   if (STALE) return READS[m] && CACHE[key] ? Promise.resolve(JSON.parse(CACHE[key])) : Promise.reject({ stale: true });
-  if (READS[m] && CACHE[key] && Date.now() - AT[key] < 20000) return Promise.resolve(JSON.parse(CACHE[key]));
-  if (!READS[m] && !QUIET[m]) { CACHE = {}; AT = {}; GEN++; } gen = GEN;
+  if (READS[m] && CACHE[key] && Date.now() - AT[key] < 5000) return Promise.resolve(JSON.parse(CACHE[key])); // just fetched, do not ask twice
+  if (!READS[m] && !QUIET[m]) GEN++; gen = GEN;
   return new Promise(function (yes, no) { send(m, a, function (s) { var r; try { r = JSON.parse(s); } catch (e) { return no({ error: 'The system sent back something odd. Try again.' }); }
-    if (r.ok) { if (READS[m] && gen === GEN) store(key, r.data); if (!READS[m] && !QUIET[m]) { CACHE = {}; AT = {}; GEN++; warm(); } return yes(r.data); }
+    if (r.ok) { if (READS[m] && gen === GEN) store(key, r.data); if (!READS[m] && !QUIET[m]) { settle(m, a, r.data); GEN++; warm(); } return yes(r.data); }
     if (r.code === 'AUTH' && m !== 'enter') { keep(''); login(); } no(r); }, function () { no({ error: 'No connection. Check your internet and try again.' }); }); });
 }
 function act(btn, m, a, done) { btn.disabled = true; return call(m, a).then(function (d) { btn.disabled = false; done(d); }, function (e) { btn.disabled = false; toast(e.error); }); }
