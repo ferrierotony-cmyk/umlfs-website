@@ -1,6 +1,8 @@
 # UMass Lowell Finance Society website
 
-Live at https://umlfs.netlify.app
+Live at https://umlfs.vercel.app
+
+The old address umlfs.netlify.app is a manual upload and does not update from this repo.
 
 Static site. No build step.
 

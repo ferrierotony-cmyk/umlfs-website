@@ -7,6 +7,8 @@ window.SITE = {
   email: "umlfinances@gmail.com",
   /* Contact form, a Google Form owned by the club Gmail. Responses land in that account. */
   form: "https://docs.google.com/forms/d/e/1FAIpQLSf3FAqVRzTv-XMqkbtN6PPGnIem5p6Q38_PrPuDrjcW__thnQ/viewform",
+  /* Newsletter signup and alumni story form. Responses go to the club inbox. */
+  signup: "https://docs.google.com/forms/d/e/1FAIpQLScwPXenNWeN2FXo3mi3qGIAWBUZT2bGTikN2Wa1LyovaPCXwg/viewform",
   join: "https://uml.campusgroups.com/finance/club_signup",
   campusgroups: "https://uml.campusgroups.com/finance",
   linkedin: "https://www.linkedin.com/company/finance-society-uml/",
@@ -130,7 +132,7 @@ window.SITE = {
   speakers: [
     { name: "Jimmy McGrail", firm: "IntelligentCross", when: "Nov 2026" },
     { name: "Anthony Fortunato", firm: "Instinet", when: "Nov 2026" },
-    { name: "Kim Kinsley", firm: "Pratt and Whitney", when: "Oct 2026" },
+    { name: "Kim Kinsley", firm: "Pratt and Whitney, Chairperson of IAE", when: "Oct 2026" },
     { name: "Prof. Ravi Jain, CFA", firm: "Manning School of Business", when: "Sept 2026" },
     { name: "Melda Baran Mergen, CFA, CAIA", firm: "Columbia Threadneedle Investments", when: "Apr 2026" },
     { name: "Brendan Stamm", firm: "Liberty Mutual Insurance", when: "Mar 2026" },

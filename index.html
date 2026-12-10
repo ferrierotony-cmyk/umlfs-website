@@ -503,7 +503,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div></div>
 <div class="band grey"><div class="wrap split">
 <div><div class="kicker">Subscribe</div><h2>Get the Weekly Market Brief</h2><p class="lede">Members get every issue through CampusGroups. Not a UML student? Send us your email and we'll add you.</p></div>
-<div><form class="sub" id="subf" novalidate><label for="subem">Email<input id="subem" type="email" autocomplete="email" required></label><button class="btn blue" type="submit">Subscribe</button></form><p id="subnote" class="muted" role="status" style="margin-top:10px;font-size:15px">Opens your email app with the request filled in.</p>
+<div><form class="sub" id="subf" novalidate><label for="subem">Email<input id="subem" type="email" autocomplete="email" required></label><button class="btn blue" type="submit">Subscribe</button></form><p id="subnote" class="muted" role="status" style="margin-top:10px;font-size:15px">Opens a short signup form.</p>
 <div class="cta" style="margin-top:6px"><a class="btn line sm" data-join href="#">Members: join on CampusGroups</a></div></div>
 </div></div>
 <div class="band"><div class="wrap">
@@ -858,7 +858,7 @@ function drawR(){const r=S.research.filter(x=>rc==="All"||x.cat===rc);
 $("#rlist").innerHTML=r.length?`<div class="rgrid">${r.map(x=>`<a class="rcard" href="${esc(S.linkedinDocs)}" target="_blank" rel="noopener"><div class="cv"><img src="${esc(x.img)}" alt="Cover of ${esc(x.issue)}: ${esc(x.title)}" loading="lazy"></div><div class="bd"><span class="mono" style="color:var(--blue)">${esc(x.issue)} &middot; ${esc(x.date)}</span><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p><span class="mono muted">${esc(x.week)}</span><span class="go">Read the full ${x.cat==="Newsletter"?"brief":"case"} on LinkedIn &rarr;</span></div></a>`).join("")}</div>`:`<div class="empty">Nothing here yet.</div>`}
 $("#rtabs").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;rc=b.dataset.c;$$("#rtabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawR()});drawR();
 $("#subf").addEventListener("submit",ev=>{ev.preventDefault();const em=$("#subem").value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){$("#subnote").textContent="Enter a valid email first.";return}
-location.href=`mailto:${S.email}?subject=${encodeURIComponent("Subscribe me to the UMLFS Weekly Market Brief")}&body=${encodeURIComponent("Please add "+em+" to the Weekly Market Brief.")}`;$("#subnote").textContent="Opening your email app. Hit send to finish."});
+window.open(S.signup,"_blank","noopener");$("#subnote").textContent="The signup form opened in a new tab. Add your name and email there."});
 
 // speakers, wins
 if((S.speakers||[]).length){$("#speakers").hidden=false;$("#spkList").innerHTML=S.speakers.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(x.firm)}</span><i>${esc(x.when)}</i></li>`).join("")}
@@ -879,7 +879,7 @@ $("#followBtn").href=S.linkedin;
 
 // quotes carousel
 const Q=(S.quotes||[]).filter(q=>q.quote&&q.name);
-$("#shareStory").href=`mailto:${S.email}?subject=${encodeURIComponent("My Finance Society story")}&body=${encodeURIComponent("In two or three sentences, how did the Finance Society help you?\n\n\nName as you want it shown:\nYear and role in the club:\nWhere you are now:\nOK to use my photo: yes or no\n")}`;
+$("#shareStory").href=S.signup;$("#shareStory").target="_blank";$("#shareStory").rel="noopener";
 if(Q.length){$("#quotesBand").hidden=false;
 $("#qs").innerHTML=Q.map((q,i)=>`<figure${i?"":" class=\"on\""} aria-hidden="${i?"true":"false"}"><blockquote>${esc(q.quote)}</blockquote><figcaption>${q.photo?`<img src="${esc(q.photo)}" alt="" loading="lazy">`:""}<div><b>${esc(q.name)}</b><span>${esc([q.role,q.now].filter(Boolean).join(". "))}</span></div></figcaption></figure>`).join("");
 $("#qdots").innerHTML=Q.map((q,i)=>`<button type="button" aria-label="Quote ${i+1} of ${Q.length}" aria-current="${i===0}"></button>`).join("");
