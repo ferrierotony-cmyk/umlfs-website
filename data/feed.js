@@ -6,7 +6,9 @@
    How it stays safe:
    - While the portal is still the TEST system it sends nothing, so the list in data/site.js is used as is.
    - If Google cannot be reached, the last good copy saved in this browser is used. If there is none, data/site.js.
-   - Once live, upcoming events come only from the portal. Past events are the portal's plus the older ones in data/site.js.
+   - Once live, portal events are added to the list in data/site.js. If the same event is in both, the portal copy wins, even if its date moved.
+   - When an admin switches the portal's System page to "Portal only", upcoming events come only from the portal.
+   - Past events are always the portal's plus the older ones in data/site.js.
    - Everything is treated as plain text. The page escapes it before showing it.
    Only public information ever comes through: title, date, times, place, attire, description, sign up link. */
 (function () {
@@ -26,8 +28,11 @@
       return { id: "p-" + e.id.replace(/[^A-Za-z0-9_-]/g, ""), title: str(e.title, 200), date: e.date, start: start, end: start ? hhmm(e.end) || start : "", cat: str(e.cat, 40) || "Other", loc: str(e.loc, 200), attire: str(e.attire, 200), details: str(e.details, 3000), reg: /^https:\/\/[^\s<>"']+$/.test(reg) ? reg : "", status: e.date >= now ? "upcoming" : "past" };
     });
     if (!ev.length) return null;
-    var older = base.filter(function (b) { return b.date < now && !ev.some(function (e) { return e.date === b.date && alike(e.title, b.title) >= 0.5; }); });
-    return older.concat(ev);
+    var kept = base.filter(function (b) {
+      if (b.date < now) return !ev.some(function (e) { return e.date === b.date && alike(e.title, b.title) >= 0.5; });
+      return f.only !== true && !ev.some(function (e) { return alike(e.title, b.title) >= 0.5; }); // an upcoming event stays until the portal has it, or takes over
+    });
+    return kept.concat(ev);
   }
   function sig(text) { try { var m = merge(JSON.parse(text)); return m ? JSON.stringify(m) : ""; } catch (e) { return ""; } }
   var saved = "", t0 = Date.now();
