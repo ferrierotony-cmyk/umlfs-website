@@ -664,10 +664,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="kicker">Ways to help</div><h2>Pick what fits</h2>
 <div class="grid ways" style="--min:210px;margin-top:28px">
 <div class="card"><span class="mono">Alumni and families</span><h3>Support the club</h3><p>Want to help members get to trips and events? Reach out and we'll follow up.</p><a class="btn blue sm" id="giveBtn" href="#/contact" data-who="Supporter of the club" data-msg="I'd like to support the Finance Society.">Reach out</a></div>
-<div class="card"><span class="mono">Wear it</span><h3>Buy club merch</h3><p>Quarter zips, polos and vests with the Finance Society logo. Ask us what's available.</p><a class="btn blue sm" id="storeBtn" href="#/contact" data-who="Other" data-msg="I'd like to order Finance Society merch. What's available and how do I order?">Ask about merch</a></div>
-<div class="card"><span class="mono">Firms</span><h3>Sponsor a trip or event</h3><p>Put your firm's name on a speaker night, a conference trip or a competition team.</p><a class="btn blue sm" href="#/partners">See sponsorship</a></div>
+<div class="card"><span class="mono">Wear it</span><h3>Buy club merch</h3><p>Quarter zips, polos and vests with the Finance Society logo. Ask us what's available.</p><a class="btn blue sm" id="storeBtn" href="#/contact" data-who="Other" data-msg="I'd like to order Finance Society merch. What's available and how do I order?">Ask us</a></div>
+<div class="card"><span class="mono">Firms</span><h3>Sponsor a trip or event</h3><p>Put your firm's name on a speaker night, a conference trip or a competition team.</p><a class="btn blue sm" href="#/partners">Sponsor</a></div>
 <div class="card"><span class="mono">Your time</span><h3>Speak or host a visit</h3><p>One evening or two hours at your office means more to a student than you'd think.</p><a class="btn blue sm" href="#/alumni">Get involved</a></div>
-<div class="card"><span class="mono">Free</span><h3>Spread the word</h3><p>Follow us on LinkedIn and share our posts. It helps us land speakers and sponsors.</p><a class="btn blue sm" id="followBtn" href="#" target="_blank" rel="noopener">Follow on LinkedIn</a></div>
+<div class="card"><span class="mono">Free</span><h3>Spread the word</h3><p>Follow us on LinkedIn and share our posts. It helps us land speakers and sponsors.</p><a class="btn blue sm" id="followBtn" href="#" target="_blank" rel="noopener">Follow us</a></div>
 </div>
 </div></div>
 </section>
@@ -851,7 +851,7 @@ $("#paths").innerHTML=paths.map(([a,b,c])=>`<div class="path"><h3>${esc(a)}</h3>
 const SP=S.support||{};
 if(SP.promo){$("#promoText").textContent=SP.promo;$("#promo").hidden=false}
 if(SP.give){const g=$("#giveBtn");g.href=SP.give;g.target="_blank";g.rel="noopener";g.removeAttribute("data-who");g.removeAttribute("data-msg")}
-if(SP.store){const g=$("#storeBtn");g.href=SP.store;g.target="_blank";g.rel="noopener";g.textContent="Shop merch";g.removeAttribute("data-who");g.removeAttribute("data-msg")}
+if(SP.store){const g=$("#storeBtn");g.href=SP.store;g.target="_blank";g.rel="noopener";g.textContent="Shop";g.removeAttribute("data-who");g.removeAttribute("data-msg")}
 $("#followBtn").href=S.linkedin;
 
 // quotes carousel
