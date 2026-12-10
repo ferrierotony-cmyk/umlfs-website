@@ -73,7 +73,8 @@ img{display:block;max-width:100%}
 .bullets li::before{content:"";position:absolute;left:0;top:.8em;width:14px;height:1.5px;background:var(--green)}
 .note{border-left:2px solid var(--blue);background:var(--paper);padding:16px 20px;color:var(--soft);font-size:16px}
 .empty{border:1px dashed #b8c4d1;padding:28px;text-align:center;color:var(--soft)}
-.pagehead{background:linear-gradient(rgba(8,24,40,.88),rgba(8,24,40,.93)),url(img/header-ticker.jpg) center 18%/cover;color:#fff;text-align:center;padding-block:clamp(72px,10vw,128px)}
+.pagehead{--ph:url(img/header-room.jpg);--php:center 40%;background:linear-gradient(rgba(8,24,40,.78),rgba(8,24,40,.88)),var(--ph) var(--php)/cover;color:#fff;text-align:center;padding-block:clamp(72px,10vw,128px)}
+.ph-ptbc{--ph:url(img/header-ptbc.jpg);--php:center 72%}.ph-windows{--ph:url(img/header-windows.jpg);--php:center 45%}.ph-room{--ph:url(img/header-room.jpg);--php:center 40%}
 .pagehead .kicker{justify-content:center;color:var(--green)}
 .pagehead .lede{color:#c9d7e5;margin-inline:auto}
 .frame{background:#eef2f6;overflow:hidden}
@@ -328,7 +329,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <!-- ABOUT -->
 <section data-page="about" hidden>
-<div class="band pagehead"><div class="wrap"><div class="kicker">About us</div><h1>A finance club for every major</h1><p class="lede">We get UMass Lowell students in front of the people, firms and skills that finance careers are built on.</p></div></div>
+<div class="band pagehead ph-ptbc"><div class="wrap"><div class="kicker">About us</div><h1>A finance club for every major</h1><p class="lede">We get UMass Lowell students in front of the people, firms and skills that finance careers are built on.</p></div></div>
 <div class="band"><div class="wrap split">
 <div><div class="kicker">Mission</div><p style="font:400 24px/1.4 var(--disp)">The Finance Society connects students from every academic background to the world of finance.</p>
 <p class="muted">We offer professional development, networking, and mentorship from industry professionals and alumni. Through case competitions, company visits, and real projects, members gain experience they won't get in the classroom alone. Our alumni and industry network opens doors to internships and full-time roles in investment banking, wealth management, and corporate finance. Members leave with the knowledge, confidence, and connections to succeed in a competitive industry.</p></div>
@@ -400,7 +401,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:900px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}.people.sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.people{gap:48px 16px}.pp .role{font-size:17px}.pp h3{font-size:19px}.pp .own{display:none}}
 </style>
-<div class="band pagehead"><div class="wrap"><div class="kicker">Executive board, 2026 to 2027</div><h1>Meet the e-board</h1><p class="lede">Ten students with experience at Fidelity, Deloitte, The Hanover, Finsight and more. Each one owns a part of the club, so you always know who to ask.</p></div></div>
+<div class="band pagehead ph-room"><div class="wrap"><div class="kicker">Executive board, 2026 to 2027</div><h1>Meet the e-board</h1><p class="lede">Ten students with experience at Fidelity, Deloitte, The Hanover, Finsight and more. Each one owns a part of the club, so you always know who to ask.</p></div></div>
 <div class="band"><div class="wrap"><div class="pres" id="pres"></div><div class="people" id="people"></div></div></div>
 <div class="band grey" id="analysts"><div class="wrap"><div class="kicker ctr">Analyst team</div><h2 style="text-align:center">The research desk</h2><p class="lede ctr" style="margin-inline:auto">The analysts write the Weekly Market Brief every Monday. <span id="editors"></span></p><div class="people sm" id="analystList"></div></div></div>
 </section>
@@ -437,7 +438,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .calgrid .c a.past{background:#8e9cab}
 @media(max-width:760px){.ev{grid-template-columns:minmax(0,1fr)}.ev .acts{flex-direction:row;flex-wrap:wrap}.calgrid .c{min-height:64px;font-size:11px}}
 </style>
-<div class="band pagehead"><div class="wrap"><div class="kicker">Events and calendar</div><h1>Events</h1><p class="lede">Every event is free and open to all majors. Join on CampusGroups to get the invites, and add anything here to your own calendar.</p></div></div>
+<div class="band pagehead ph-windows"><div class="wrap"><div class="kicker">Events and calendar</div><h1>Events</h1><p class="lede">Every event is free and open to all majors. Join on CampusGroups to get the invites, and add anything here to your own calendar.</p></div></div>
 <div class="band"><div class="wrap">
 <div class="tools">
 <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">List</button><button id="vCal" aria-pressed="false">Calendar</button></div>
@@ -451,7 +452,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <!-- ANALYSTS -->
 <section data-page="analysts" hidden>
-<div class="band pagehead"><div class="wrap"><div class="kicker">Analyst Program</div><h1>Learn to research like a professional</h1><p class="lede">A hands-on program where members cover sectors, follow the markets every week and pitch their best ideas to people who do this for a living.</p></div></div>
+<div class="band pagehead ph-room"><div class="wrap"><div class="kicker">Analyst Program</div><h1>Learn to research like a professional</h1><p class="lede">A hands-on program where members cover sectors, follow the markets every week and pitch their best ideas to people who do this for a living.</p></div></div>
 <div class="band"><div class="wrap">
 <div class="kicker">Structure</div><h2>How it works</h2>
 <div class="grid" style="--min:240px;margin-top:32px">
@@ -496,7 +497,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;max-width:560px}
 .sub label{font-weight:700;font-size:15px;display:grid;gap:6px}
 </style>
-<div class="band pagehead"><div class="wrap"><div class="kicker">Newsletter and market insights</div><h1>The research desk</h1><p class="lede">Student-written research and the weekly market newsletter. Equities, fixed income, credit, macro and the industries behind them.</p></div></div>
+<div class="band pagehead ph-windows"><div class="wrap"><div class="kicker">Newsletter and market insights</div><h1>The research desk</h1><p class="lede">Student-written research and the weekly market newsletter. Equities, fixed income, credit, macro and the industries behind them.</p></div></div>
 <div class="band"><div class="wrap">
 <div class="head"><div><div class="kicker">Archive</div><h2>Latest research</h2></div></div>
 <div class="chips rtabs" id="rtabs" role="group" aria-label="Filter research"></div>
@@ -536,7 +537,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .shot span.t{display:block;color:var(--soft);font-size:15.5px;margin-top:4px}
 @media(max-width:900px){.shot,.shot.wide{grid-column:span 12}}
 </style>
-<div class="band pagehead"><div class="wrap"><div class="kicker">Conferences and company visits</div><h1>We go where finance happens</h1><p class="lede">Site visits and industry conferences in Boston and New York, open to members by application so the seats go to people who'll use them.</p></div></div>
+<div class="band pagehead ph-ptbc"><div class="wrap"><div class="kicker">Conferences and company visits</div><h1>We go where finance happens</h1><p class="lede">Site visits and industry conferences in Boston and New York, open to members by application so the seats go to people who'll use them.</p></div></div>
 <div class="band"><div class="wrap">
 <div class="kicker">Next up</div><h2>Confirmed visits</h2>
 <div id="visitNext" style="margin-top:24px"></div>
@@ -559,7 +560,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <!-- COMPETITIONS -->
 <section data-page="competitions" hidden>
-<div class="band pagehead"><div class="wrap"><div class="kicker">Competitions</div><h1>Compete against the best schools</h1><p class="lede">Stock pitch, credit, trading and case competitions. Real judges, real feedback, and a strong line on your resume.</p></div></div>
+<div class="band pagehead ph-room"><div class="wrap"><div class="kicker">Competitions</div><h1>Compete against the best schools</h1><p class="lede">Stock pitch, credit, trading and case competitions. Real judges, real feedback, and a strong line on your resume.</p></div></div>
 <div class="band grey" id="wins" hidden><div class="wrap"><div class="kicker">Track record</div><h2>Manning School finance wins</h2><p class="lede">Results from Manning School of Business finance teams, the bench our members compete from.</p><div class="grid" id="winList" style="--min:300px;margin-top:28px"></div></div></div>
 <div class="band"><div class="wrap"><div class="grid" id="comps" style="--min:320px"></div></div></div>
 <div class="band grey"><div class="wrap split">
@@ -585,7 +586,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .lvl .card li{margin-bottom:6px}
 @media(max-width:900px){.lvl{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="band pagehead"><div class="wrap"><div class="kicker">Career resources</div><h1>Your path into finance</h1><p class="lede">What each career actually looks like, what to learn first, and how to get the interview.</p></div></div>
+<div class="band pagehead ph-windows"><div class="wrap"><div class="kicker">Career resources</div><h1>Your path into finance</h1><p class="lede">What each career actually looks like, what to learn first, and how to get the interview.</p></div></div>
 <div class="band"><div class="wrap">
 <div class="kicker">Career pathways</div><h2>Pick a lane, or explore a few</h2>
 <div class="grid" id="paths" style="--min:260px;margin-top:32px;gap:28px 24px"></div>
@@ -621,7 +622,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <!-- ALUMNI -->
 <section data-page="alumni" hidden>
-<div class="band pagehead"><div class="wrap"><div class="kicker">Alumni and industry network</div><h1>Help the next class get there</h1><p class="lede">Our members are ready to work. Most of what makes this club valuable comes from professionals who give an hour back.</p></div></div>
+<div class="band pagehead ph-ptbc"><div class="wrap"><div class="kicker">Alumni and industry network</div><h1>Help the next class get there</h1><p class="lede">Our members are ready to work. Most of what makes this club valuable comes from professionals who give an hour back.</p></div></div>
 <div class="band"><div class="wrap">
 <div class="grid" style="--min:250px">
 <div class="card"><span class="mono">One evening</span><h3>Be a guest speaker</h3><p>A fireside chat or panel on your job, your path and the market. We handle the room, the flyer and the questions.</p></div>
@@ -649,7 +650,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <!-- PARTNERS -->
 <section data-page="partners" hidden>
-<div class="band pagehead"><div class="wrap"><div class="kicker">Partners and sponsors</div><h1>Reach students before everyone else does</h1><p class="lede">Partner with a club of motivated students from every major at UMass Lowell, a short drive from Boston.</p></div></div>
+<div class="band pagehead ph-room"><div class="wrap"><div class="kicker">Partners and sponsors</div><h1>Reach students before everyone else does</h1><p class="lede">Partner with a club of motivated students from every major at UMass Lowell, a short drive from Boston.</p></div></div>
 <div class="band"><div class="wrap split">
 <div><div class="kicker">Why partner</div><h2>What you get</h2></div>
 <ul class="bullets">
@@ -683,7 +684,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .ways .card p{margin-bottom:22px}
 @media(max-width:820px){.imp{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="band pagehead"><div class="wrap"><div class="kicker">Support the club</div><h1>Get involved with the club</h1><p class="lede">Alumni, families, firms and friends help our members get to conferences, site visits and competitions. If you'd like to be part of that, there's a way in for everyone.</p></div></div>
+<div class="band pagehead ph-windows"><div class="wrap"><div class="kicker">Support the club</div><h1>Get involved with the club</h1><p class="lede">Alumni, families, firms and friends help our members get to conferences, site visits and competitions. If you'd like to be part of that, there's a way in for everyone.</p></div></div>
 <div class="band grey"><div class="wrap">
 <div class="kicker">Ways to help</div><h2>Pick what fits</h2>
 <div class="grid ways" style="--min:210px;margin-top:28px">
@@ -707,7 +708,7 @@ textarea{min-height:140px;resize:vertical}
 .copy{font:700 12px var(--text);letter-spacing:.06em;text-transform:uppercase;background:none;border:1px solid var(--line);border-radius:4px;padding:6px 8px;margin-left:8px;cursor:pointer;color:var(--blue)}
 @media(max-width:820px){.row2{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="band pagehead"><div class="wrap"><div class="kicker">Contact</div><h1>Reach out</h1><p class="lede">Students, alumni, employers and other clubs. Send a note and the right person on the board will get back to you.</p></div></div>
+<div class="band pagehead ph-ptbc"><div class="wrap"><div class="kicker">Contact</div><h1>Reach out</h1><p class="lede">Students, alumni, employers and other clubs. Send a note and the right person on the board will get back to you.</p></div></div>
 <div class="band grey"><div class="wrap split">
 <ul class="rows">
 <li><b>Email</b><span><span class="addr"></span><button class="copy" type="button" id="copy">Copy</button></span></li>
@@ -743,7 +744,7 @@ footer .base{grid-column:1/-1;font-size:13.5px;color:#8ea3b9;display:flex;flex-w
 <div class="fn"><h4>Next event</h4><div id="fNext"></div></div>
 <div><h4>Contact</h4><p><a class="addr" href="#"></a></p><p><a id="liFoot" href="#">LinkedIn</a></p><p id="igFootP" hidden><a id="igFoot" href="#" target="_blank" rel="noopener">Instagram</a></p><p><a data-join href="#">Join on CampusGroups</a></p></div>
 <nav class="links" aria-label="Footer"><a href="#/about">About</a><a href="#/board">E-board</a><a href="#/events">Events</a><a href="#/analysts">Analyst Program</a><a href="#/research">Research</a><a href="#/visits">Site visits</a><a href="#/competitions">Competitions</a><a href="#/careers">Careers</a><a href="#/alumni">Alumni</a><a href="#/partners">Partners</a><a href="#/support">Support</a><a href="#/contact">Contact</a></nav>
-<div class="base"><span>Student research is educational and not investment advice.</span><span id="upd"></span></div>
+<div class="base"><span>Student research is educational and not investment advice.</span><span>Pulichino Tong Business Center photo by AntiCompositeNumber, <a href="https://commons.wikimedia.org/wiki/File:UML_2019-09_PTBC_3.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>, cropped and toned, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</span><span id="upd"></span></div>
 </div>
 </footer>
 
