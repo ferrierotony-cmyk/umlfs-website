@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <script src="data/site.js"></script>
+<script src="data/feed.js"></script>
 <style>
 /* VOICE institutional and calm, like an asset manager's site, not a pep rally
    LAYOUT alternating navy and white bands, big quiet caps headings, real photos carry the proof
@@ -796,7 +797,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-ics]");i
 function evRow(e){const d=d0(e.date),up=isUp(e);
 const meta=[when(e),e.loc,e.attire&&up?"Attire: "+e.attire:""].filter(Boolean).map(m=>`<span>${esc(m)}</span>`).join("");
 const acts=up?`<div class="acts"><a class="btn blue sm" href="${esc(gcal(e))}" target="_blank" rel="noopener">Google Calendar</a><a class="btn line sm" href="#" data-ics="${esc(e.id)}">Apple or Outlook</a></div>`:`<div class="acts"><span class="tagc">Recap</span></div>`;
-return `<article class="ev" id="ev-${esc(e.id)}"><div class="dt">${MON[d.getMonth()]} ${d.getFullYear()}<b>${d.getDate()}</b></div><div><span class="tagc">${esc(e.cat)}</span><h3>${esc(e.title)}</h3><div class="meta">${meta}</div><p>${esc(e.details)}</p>${e.reg&&up?`<p><b>Registration.</b> ${esc(e.reg)}</p>`:""}</div>${acts}</article>`}
+return `<article class="ev" id="ev-${esc(e.id)}"><div class="dt">${MON[d.getMonth()]} ${d.getFullYear()}<b>${d.getDate()}</b></div><div><span class="tagc">${esc(e.cat)}</span><h3>${esc(e.title)}</h3><div class="meta">${meta}</div><p>${esc(e.details)}</p>${e.reg&&up?`<p><b>Registration.</b> ${/^https:\/\/\S+$/.test(e.reg)?`<a href="${esc(e.reg)}" target="_blank" rel="noopener">Sign up here</a>`:esc(e.reg)}</p>`:""}</div>${acts}</article>`}
 $("#homeUpcoming").innerHTML=(upcoming.length?upcoming.slice(0,3).map(e=>{const d=d0(e.date);return `<a class="row" href="#/events"><div class="d">${MON[d.getMonth()]} ${d.getFullYear()}<b>${d.getDate()}</b></div><div><h3>${esc(e.title)}</h3><div class="m">${esc([when(e),e.loc].filter(Boolean).join(" · "))}</div></div><span class="arr">Details &rarr;</span></a>`}).join(""):"")+`<a class="row" data-join href="${esc(S.join)}" target="_blank" rel="noopener"><div class="d">Spring<b>2027</b></div><div><h3>More events coming</h3><div class="m">Speakers, pitch nights and visits post to CampusGroups as they're confirmed.</div></div><span class="arr">Get the invites &rarr;</span></a>`;
 const nx=upcoming[0];$("#fNext").innerHTML=nx?(()=>{const d=d0(nx.date);return `<b>${esc(nx.title)}</b><p>${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}${nx.start?", "+esc(when(nx)):""}</p><p>${esc(nx.loc||"")}</p><p><a href="#/events">All events</a></p>`})():`<p>New events post on CampusGroups.</p>`;
 
