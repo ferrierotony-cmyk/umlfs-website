@@ -822,8 +822,16 @@ drawList();drawCal();
 // galleries
 const shots=[
 ["wide","img/fireside.jpg","Nov 19, 2026","The Future of Trading on Wall Street","A fireside chat on 24 hour trading with Jimmy McGrail and Anthony Fortunato.","50% 60%"],
+["","img/fs-trivia.jpg","Dec 7, 2026","Closing the Books Trivia Night","End of semester trivia in Alumni Hall with clubs across campus.","50% 40%"],
 ["","img/workshop-stage.jpg","Oct 28, 2026","LinkedIn Workshop","Live profile reviews and free headshots.",""],
 ["","img/workshop-room.jpg","Oct 28, 2026","In the room","Held in the Pulichino Tong Business Center.",""],
+["wide","img/fs-fintech-rooftop.jpg","Sept 22, 2026","Boston Fintech Week","The e-board on the roof of the Federal Reserve Bank of Boston at the Fintech Sandbox Innovation Forum.","50% 55%"],
+["","img/fs-fintech-summit.jpg","Sept 25, 2026","Fintech That Thinks Career Summit","Crack the Fintech Career Code, the student panel at the Boston Fed.","50% 40%"],
+["","img/fs-fintech-rooftop-2.jpg","Sept 2026","Boston Fintech Week","Another group on the Boston Fed rooftop.","50% 50%"],
+["","img/fs-gold-to-tokens.jpg","Sept 21, 2026","From Gold to Tokens","Professor Ravi Jain on Babylon to blockchain, with the Donahue Center.","50% 30%"],
+["","img/fs-gold-to-tokens-team.jpg","Sept 21, 2026","Before the talk","With Professor Jain and the Donahue Center team.","50% 40%"],
+["","img/fs-resume-recharge.jpg","Sept 2026","Resume Recharge","Resume reviews to start the semester.","50% 60%"],
+["","img/fs-club-fair.jpg","Fall 2026","Involvement fair","The Finance Society table in the Honors College.","50% 40%"],
 ["","img/research/brief-06.jpg","Nov 23, 2026","Weekly Market Brief","Issue 6 from the analyst team.","50% 0"],
 ["","img/research/case-01.jpg","Oct 26, 2026","Case Challenge 1","Is RXO worth the takeover premium?","50% 0"]];
 const gh=shots.map(([w,src,d,t,sub,pos])=>`<figure class="shot ${w} reveal"><div class="ph"><img src="${src}" alt="${esc(t)}, ${esc(sub)}" loading="lazy"${pos?` style="object-position:${pos}"`:""}></div><figcaption><span class="mono">${d}</span><b>${esc(t)}</b><span class="t">${esc(sub)}</span></figcaption></figure>`).join("");
