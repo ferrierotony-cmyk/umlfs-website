@@ -4,12 +4,14 @@
    then ask any of the club AIs to "sync the website". Never paste private sheet data here. */
 window.SITE = {
   updated: "2026-12-09",
-  email: "anthony_ferriero@student.uml.edu",
+  email: "umlfinances@gmail.com",
+  /* Contact form, a Google Form owned by the club Gmail. Responses land in that account. */
+  form: "https://docs.google.com/forms/d/e/1FAIpQLSf3FAqVRzTv-XMqkbtN6PPGnIem5p6Q38_PrPuDrjcW__thnQ/viewform",
   join: "https://uml.campusgroups.com/finance/club_signup",
   campusgroups: "https://uml.campusgroups.com/finance",
   linkedin: "https://www.linkedin.com/company/finance-society-uml/",
   /* Club Instagram profile link. Blank hides the Instagram icon and links. */
-  instagram: "",
+  instagram: "https://www.instagram.com/financesocietyuml/",
   linkedinDocs: "https://www.linkedin.com/company/finance-society-uml/posts/?feedView=documents",
 
   /* Fall semester window used to count "Events and trips this fall". Update each semester. */

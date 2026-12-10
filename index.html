@@ -686,8 +686,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="band grey"><div class="wrap">
 <div class="kicker">Ways to help</div><h2>Pick what fits</h2>
 <div class="grid ways" style="--min:210px;margin-top:28px">
-<div class="card"><span class="mono">Alumni and families</span><h3>Support the club</h3><p>Want to help members get to trips and events? Reach out and we'll follow up.</p><a class="btn blue sm" id="giveBtn" href="#/contact" data-who="Supporter of the club" data-msg="I'd like to support the Finance Society.">Reach out</a></div>
-<div class="card"><span class="mono">Wear it</span><h3>Buy club merch</h3><p>Quarter zips, polos and vests with the Finance Society logo. Ask us what's available.</p><a class="btn blue sm" id="storeBtn" href="#/contact" data-who="Other" data-msg="I'd like to order Finance Society merch. What's available and how do I order?">Ask us</a></div>
+<div class="card"><span class="mono">Alumni and families</span><h3>Support the club</h3><p>Want to help members get to trips and events? Reach out and we'll follow up.</p><a class="btn blue sm" id="giveBtn" href="#/contact">Reach out</a></div>
+<div class="card"><span class="mono">Wear it</span><h3>Buy club merch</h3><p>Quarter zips, polos and vests with the Finance Society logo. Ask us what's available.</p><a class="btn blue sm" id="storeBtn" href="#/contact">Ask us</a></div>
 <div class="card"><span class="mono">Firms</span><h3>Sponsor a trip or event</h3><p>Put your firm's name on a speaker night, a conference trip or a competition team.</p><a class="btn blue sm" href="#/partners">Sponsor</a></div>
 <div class="card"><span class="mono">Your time</span><h3>Speak or host a visit</h3><p>One evening or two hours at your office means more to a student than you'd think.</p><a class="btn blue sm" href="#/alumni">Get involved</a></div>
 <div class="card"><span class="mono">Free</span><h3>Spread the word</h3><p>Follow us on LinkedIn and share our posts. It helps us land speakers and sponsors.</p><a class="btn blue sm" id="followBtn" href="#" target="_blank" rel="noopener">Follow us</a></div>
@@ -715,16 +715,7 @@ textarea{min-height:140px;resize:vertical}
 <li id="igRow" hidden><b>Instagram</b><a id="igLink" href="#" target="_blank" rel="noopener"></a></li>
 <li><b>Where</b><span>Manning School of Business, UMass Lowell</span></li>
 </ul>
-<form class="cf" id="f" novalidate>
-<div class="row2">
-<label for="nm">Name<input id="nm" autocomplete="name" required></label>
-<label for="em">Email<input id="em" type="email" autocomplete="email" required></label>
-</div>
-<label for="who">I am a<select id="who"><option>UML student</option><option>Alum</option><option>Supporter of the club</option><option>Employer or professional</option><option>Prospective speaker</option><option>Another club or school</option><option>Other</option></select></label>
-<label for="msg">Message<textarea id="msg" required></textarea></label>
-<div><button class="btn blue" type="submit">Write the email</button></div>
-<p id="note" class="muted" role="status" style="margin:0;font-size:15px">This opens your email app with your message filled in. Nothing is sent until you hit send there.</p>
-</form>
+<div><iframe id="gform" title="Contact the UML Finance Society" loading="lazy" style="width:100%;height:920px;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe><p class="muted" style="margin:10px 0 0;font-size:15px">Form not loading? <a id="gformLink" href="#" target="_blank" rel="noopener">Open it in a new tab</a>.</p></div>
 </div></div>
 </section>
 
@@ -880,8 +871,8 @@ $("#paths").innerHTML=paths.map(([a,b,c])=>`<div class="path"><h3>${esc(a)}</h3>
 // promo, support
 const SP=S.support||{};
 if(SP.promo){$("#promoText").textContent=SP.promo;$("#promo").hidden=false}
-if(SP.give){const g=$("#giveBtn");g.href=SP.give;g.target="_blank";g.rel="noopener";g.removeAttribute("data-who");g.removeAttribute("data-msg")}
-if(SP.store){const g=$("#storeBtn");g.href=SP.store;g.target="_blank";g.rel="noopener";g.textContent="Shop";g.removeAttribute("data-who");g.removeAttribute("data-msg")}
+if(SP.give){const g=$("#giveBtn");g.href=SP.give;g.target="_blank";g.rel="noopener";}
+if(SP.store){const g=$("#storeBtn");g.href=SP.store;g.target="_blank";g.rel="noopener";g.textContent="Shop";}
 $("#followBtn").href=S.linkedin;
 
 // quotes carousel
@@ -900,13 +891,8 @@ const qc=$("#qc");qc.addEventListener("mouseenter",qstop);qc.addEventListener("m
 if(Q.length<2){$(".qnav").hidden=true}qplay()}
 
 // contact
-const note=$("#note");
 $("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(S.email);$("#copy").textContent="Copied"}catch(e){$("#copy").textContent="Select it"}});
-$("#f").addEventListener("submit",ev=>{ev.preventDefault();const nm=$("#nm").value.trim(),em=$("#em").value.trim(),who=$("#who").value,msg=$("#msg").value.trim();
-if(!nm||!em||!msg){note.textContent="Add your name, email and a message first.";return}
-note.textContent="Opening your email app. If nothing opens, email "+S.email+".";
-location.href=`mailto:${S.email}?subject=${encodeURIComponent("Finance Society: message from "+nm+", "+who)}&body=${encodeURIComponent(msg+"\n\n"+nm+"\n"+em+"\n"+who)}`});
-document.addEventListener("click",ev=>{const a=ev.target.closest("[data-who]");if(a){$("#who").value=a.dataset.who;if(a.dataset.msg)$("#msg").value=a.dataset.msg}});
+$("#gform").src=S.form+"?embedded=true";$("#gformLink").href=S.form;
 
 // router
 const titles={home:"UML Finance Society",about:"About",board:"Board",events:"Events",analysts:"Analyst Program",research:"Research",visits:"Conferences and Site Visits",competitions:"Competitions",careers:"Career Resources",alumni:"Alumni and Industry",partners:"Partners and Sponsors",support:"Support the Club",contact:"Contact"};
