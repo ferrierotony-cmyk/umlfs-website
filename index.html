@@ -914,6 +914,7 @@ document.title=page==="home"?titles.home:titles[page]+" | UML Finance Society";
 $("#menu").classList.remove("open");$("#burger").setAttribute("aria-expanded","false");
 const sub=mm[2]&&document.getElementById(mm[2]);if(sub)setTimeout(()=>sub.scrollIntoView(),0);else window.scrollTo(0,0);observe()}
 window.addEventListener("hashchange",route);
+$(".brand").addEventListener("click",e=>{e.preventDefault();if(location.hash==="#/"){route();window.scrollTo({top:0,behavior:"smooth"})}else location.hash="#/"});
 $("#burger").onclick=()=>{const o=$("#menu").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
 $$(".ddb").forEach(b=>b.addEventListener("click",()=>{if(matchMedia("(max-width:1060px)").matches)return;const d=b.parentElement,o=!d.classList.contains("open");$$(".dd").forEach(x=>{x.classList.remove("open");x.querySelector(".ddb").setAttribute("aria-expanded","false")});d.classList.toggle("open",o);b.setAttribute("aria-expanded",o)}));
 document.addEventListener("click",ev=>{if(!ev.target.closest(".dd"))$$(".dd").forEach(x=>{x.classList.remove("open");x.querySelector(".ddb").setAttribute("aria-expanded","false")})});
