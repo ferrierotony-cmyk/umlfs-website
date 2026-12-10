@@ -266,6 +266,7 @@ function understand(s) {
   function hm(hh, mm, ap) { hh = +hh; if (ap) { ap = ap.toLowerCase(); if (ap[0] === 'p' && hh < 12) hh += 12; if (ap[0] === 'a' && hh === 12) hh = 0; } return hh > 23 ? '' : ('0' + hh).slice(-2) + ':' + (mm || '00'); }
   var start = '', end = '';
   if ((m = cut(/\b(?:from\s+|at\s+)?(\d{1,2})(?::(\d\d))?\s*(am|pm)?\s*(?:-|to|until|till)\s*(\d{1,2})(?::(\d\d))?\s*(am|pm)\b/i))) { end = hm(m[4], m[5], m[6]); start = hm(m[1], m[2], m[3] || m[6]); if (!m[3] && start >= end) start = hm(m[1], m[2], 'am'); }
+  else if ((m = (function () { var rx = /\b(?:from\s+|at\s+)?(\d{1,2})(?::(\d\d))?\s*(?:-|to|until|till)\s*(\d{1,2})(?::(\d\d))?\b(?!\s*(?:spots|seats|people|students|pieces|\/|\d))/i, x = rest.match(rx); return x && (x[2] || x[4] || /^\s*(from|at)\b/i.test(x[0])) && +x[1] >= 1 && +x[1] <= 12 && +x[3] >= 1 && +x[3] <= 12 ? cut(rx) : null; })())) { var ap = +m[1] >= 8 && +m[1] <= 11 ? 'am' : 'pm'; start = hm(m[1], m[2], ap); end = hm(m[3], m[4], ap); if (end <= start) end = hm(m[3], m[4], 'pm'); } // no am or pm given: 8 to 11 means morning, anything else afternoon
   else if ((m = cut(/\b(?:at\s+)?(\d{1,2})(?::(\d\d))?\s*(am|pm)\b/i))) start = hm(m[1], m[2], m[3]);
   else if ((m = cut(/\b(?:at\s+)?([01]?\d|2[0-3]):(\d\d)\b/))) start = hm(m[1], m[2]);
   else if (cut(/\b(?:at\s+)?noon\b/i)) start = '12:00';
@@ -356,17 +357,18 @@ var QR = null;
 function qrLib(done) { if (window.qrcode) return done(); if (QR) return QR.push(done); QR = [done]; var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'; s.integrity = 'sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k'; s.crossOrigin = 'anonymous'; s.onload = s.onerror = function () { var q = QR; QR = null; q.forEach(function (f) { f(); }); }; document.head.append(s); }
 function flyer(r) {
   var W = 1080, SIZE = { 'Instagram post': 1350, 'Square': 1080, 'Story or screen': 1920 }, c = h('canvas', { class: 'fly', role: 'img', 'aria-label': 'Flyer preview' }), g = c.getContext('2d'), img = new Image(), hasLogo = false;
+  var LOOK = { 'Navy': { band: '#081828', title: '#fff', kick: '#9cc0e6', type: '#5FA88C', rule: '#5FA88C', box: '#3068A8' }, 'Blue': { band: '#3068A8', title: '#fff', kick: '#dbe8f7', type: '#cfe9dd', rule: '#081828', box: '#081828' }, 'Light': { band: '#f4f6f9', title: '#081828', kick: '#3068A8', type: '#2c7259', rule: '#3068A8', box: '#081828' } }, look = h('select', { id: 'fl_l' }, Object.keys(LOOK).map(function (k) { return h('option', {}, k); }));
   var size = h('select', { id: 'fl_s' }, Object.keys(SIZE).map(function (k) { return h('option', {}, k); })), ttl = h('input', { id: 'fl_t', value: r.title, maxlength: 80 }), blurb = h('textarea', { id: 'fl_b', style: 'min-height:70px', maxlength: 220 }); blurb.value = String(r.public_description || '').split(/(?<=[.!?])\s/)[0].slice(0, 200);
   function wrap(t, font, max, lines) { g.font = font; var out = [], cur = ''; String(t).split(/\s+/).forEach(function (w) { var n = cur ? cur + ' ' + w : w; if (g.measureText(n).width > max && cur) { out.push(cur); cur = w; } else cur = n; }); if (cur) out.push(cur); if (out.length > lines) { out = out.slice(0, lines); out[lines - 1] = out[lines - 1].replace(/[\s,.;:]+\S*$/, '') + '...'; } return out; }
   function draw() {
     var H = SIZE[size.value], m = 84, band = Math.round(H * 0.56), y, fs, lines, d = r.date.split('-'), bx = m, by = band - 130, bs = 250, typed = r.type && r.type !== 'Other', top = m + (typed ? 150 : 90), room = by - 50 - top, tall = H > 1400, qtop = H - m - 290, hasQR = r.registration_link && window.qrcode, sans = '"Alegreya Sans", Arial, sans-serif', disp = 'Marcellus, Georgia, serif';
     c.width = W; c.height = H; g.textBaseline = 'alphabetic';
-    g.fillStyle = '#f4f6f9'; g.fillRect(0, 0, W, H); g.fillStyle = '#081828'; g.fillRect(0, 0, W, band); g.fillStyle = '#5FA88C'; g.fillRect(0, band, W, 10);
-    g.fillStyle = '#9cc0e6'; g.font = '500 36px ' + sans; g.fillText('UMass Lowell Finance Society', m, m + 30);
-    if (typed) { g.fillStyle = '#5FA88C'; g.font = '700 38px ' + sans; g.fillText(r.type, m, m + 120); }
+    var C = LOOK[look.value]; g.fillStyle = '#f4f6f9'; g.fillRect(0, 0, W, H); g.fillStyle = C.band; g.fillRect(0, 0, W, band); g.fillStyle = C.rule; g.fillRect(0, band, W, 10);
+    g.fillStyle = C.kick; g.font = '500 36px ' + sans; g.fillText('UMass Lowell Finance Society', m, m + 30);
+    if (typed) { g.fillStyle = C.type; g.font = '700 38px ' + sans; g.fillText(r.type, m, m + 120); }
     for (fs = tall ? 148 : 124; fs >= 60; fs -= 8) { lines = wrap(ttl.value || r.title, '400 ' + fs + 'px ' + disp, W - 2 * m, 5); if (lines.length * fs * 1.12 <= room && lines.length <= 4) break; }
-    g.fillStyle = '#fff'; g.font = '400 ' + fs + 'px ' + disp; y = top + fs + (tall ? Math.max(0, (room - lines.length * fs * 1.12) * 0.38) : 0); lines.forEach(function (l) { g.fillText(l, m, y); y += fs * 1.12; });
-    g.fillStyle = '#3068A8'; g.fillRect(bx, by, bs, bs); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '700 54px ' + sans; g.fillText(MON[+d[1] - 1].toUpperCase(), bx + bs / 2, by + 80); g.font = '700 130px ' + sans; g.fillText(String(+d[2]), bx + bs / 2, by + 205); g.textAlign = 'left';
+    g.fillStyle = C.title; g.font = '400 ' + fs + 'px ' + disp; y = top + fs + (tall ? Math.max(0, (room - lines.length * fs * 1.12) * 0.38) : 0); lines.forEach(function (l) { g.fillText(l, m, y); y += fs * 1.12; });
+    g.fillStyle = C.box; g.fillRect(bx, by, bs, bs); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '700 54px ' + sans; g.fillText(MON[+d[1] - 1].toUpperCase(), bx + bs / 2, by + 80); g.font = '700 130px ' + sans; g.fillText(String(+d[2]), bx + bs / 2, by + 205); g.textAlign = 'left';
     var tx = bx + bs + 44, ty = band + 78; g.fillStyle = '#0b1a2b'; g.font = '700 52px ' + sans; g.fillText(wday(r.date) + (r.start ? ', ' + time(r.start) : ''), tx, ty);
     g.fillStyle = '#4b5b6e'; wrap(r.location || 'Location coming soon', '500 42px ' + sans, W - tx - m, 2).forEach(function (l, i) { g.fillText(l, tx, ty + 58 + i * 50); });
     y = by + bs + (tall ? 110 : 76); var bf = '400 ' + (tall ? 50 : 40) + 'px ' + sans, lh = tall ? 66 : 52, max = tall ? 6 : H > 1100 ? 3 : 1, bl = wrap(blurb.value, bf, W - 2 * m, max); if (hasQR && y + (bl.length - 1) * lh > qtop) bl = wrap(blurb.value, bf, W - 2 * m - 260, max); g.fillStyle = '#0b1a2b'; g.font = bf; bl.forEach(function (l) { g.fillText(l, m, y); y += lh; });
@@ -377,9 +379,9 @@ function flyer(r) {
   }
   function save() { var name = String(ttl.value || r.title).replace(/[^A-Za-z0-9 -]+/g, ' ').replace(/\s+/g, ' ').trim() + ' flyer.png'; function give(b) { var a = h('a', { href: URL.createObjectURL(b), download: name }); $('#dlg').append(a); a.click(); a.remove(); toast('Saved ' + name); }
     try { c.toBlob(function (b) { if (b) give(b); else toast('Could not make the picture. Take a screenshot instead.'); }, 'image/png'); } catch (e) { hasLogo = false; draw(); c.toBlob(give, 'image/png'); } }
-  size.onchange = ttl.oninput = blurb.oninput = draw;
+  size.onchange = look.onchange = ttl.oninput = blurb.oninput = draw;
   open(h('div', { class: 'pad' }, h('h1', {}, 'Make flyer'), h('p', { class: 'sub' }, 'Built from the event. Change the words here if you want. The date, time and place come from the record, so fix those there.' + (r.registration_link ? '' : ' Add a sign up link to the event to get a QR code.')), c,
-    h('div', { class: 'two' }, h('div', {}, h('label', { for: 'fl_s' }, 'Shape'), size), h('div', {}, h('label', { for: 'fl_t' }, 'Headline'), ttl), h('div', { class: 'w' }, h('label', { for: 'fl_b' }, 'One line about it'), blurb)),
+    h('div', { class: 'two' }, h('div', {}, h('label', { for: 'fl_s' }, 'Shape'), size), h('div', {}, h('label', { for: 'fl_l' }, 'Look'), look), h('div', { class: 'w' }, h('label', { for: 'fl_t' }, 'Headline'), ttl), h('div', { class: 'w' }, h('label', { for: 'fl_b' }, 'One line about it'), blurb)),
     h('div', { class: 'foot' }, h('button', { class: 'btn main', on: save }, 'Download picture'), h('button', { class: 'btn', on: function () { form('Events', r); } }, 'Back to the event'), h('button', { class: 'btn', on: close }, 'Close'))));
   if (!API) img.crossOrigin = 'anonymous'; img.onload = function () { hasLogo = true; draw(); }; img.src = API ? 'img/logo-mark.png' : 'https://umlfs.vercel.app/img/logo-mark.png';
   draw(); if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 100px Marcellus'), document.fonts.load('700 40px "Alegreya Sans"'), document.fonts.load('500 40px "Alegreya Sans"')]).then(draw, draw); if (r.registration_link) qrLib(draw);
