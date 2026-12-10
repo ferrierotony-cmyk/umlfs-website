@@ -3,11 +3,13 @@
    "Website Feed" tab of the Ops Hub sheet. Edit that tab, set Show on site to Yes,
    then ask any of the club AIs to "sync the website". Never paste private sheet data here. */
 window.SITE = {
-  updated: "2026-12-07",
+  updated: "2026-12-09",
   email: "anthony_ferriero@student.uml.edu",
   join: "https://uml.campusgroups.com/finance/club_signup",
   campusgroups: "https://uml.campusgroups.com/finance",
   linkedin: "https://www.linkedin.com/company/finance-society-uml/",
+  /* Club Instagram profile link. Blank hides the Instagram icon and links. */
+  instagram: "",
   linkedinDocs: "https://www.linkedin.com/company/finance-society-uml/posts/?feedView=documents",
 
   /* Fall semester window used to count "Events and trips this fall". Update each semester. */
@@ -106,6 +108,11 @@ window.SITE = {
 
   /* Club history. Every line has a public source or is the club's own record. */
   history: [
+    { when: "Jan 2013", title: "The club is founded", text: "Founded by Mike Rinaldi, who grew it from one member to more than 70 in two years, built a seven person management team and brought in more than 10 speakers." },
+    { when: "Nov 2016", title: "Putnam Investments in the room", text: "A club officer interning at Putnam Investments brought a colleague to a Finance Society meeting to talk about working in the business.",
+      link: "https://blogs.uml.edu/msb-blog/", src: "Manning School blog" },
+    { when: "2016 to 2020", title: "A president turned founder", text: "Otavio Mayole, class of 2020, served as club president. He went on to co-found DeCypher Financials, an accounting firm for online creators.",
+      link: "https://www.uml.edu/news/stories/2026/business-alumni-create-decypher-financials.aspx", src: "UML News" },
     { when: "Oct 2022", title: "Chicago and the Cboe trading floor", text: "Members went to the SMIFC student investment conference in Chicago with the Real Estate Network Association and toured the Cboe Global Markets trading floor.",
       link: "https://www.uml.edu/news/stories/2022/finance-students-attend-smifc-conference.aspx", src: "UML News" },
     { when: "Early 2024", title: "Alumni fireside chat", text: "Co-hosted with the International Business Association. About 50 students heard alumni Lorna Boucher of Imperative Execution and Roma Aurora of Instinet.",

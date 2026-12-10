@@ -91,8 +91,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .skip:focus{left:8px}
 .nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:10px 28px;padding:14px max(5vw,18px);max-width:1300px}
-.brand{margin-right:auto}
-.brand img{height:44px;width:auto}
+.brand{margin-right:auto;text-decoration:none}
+.lockup{display:inline-grid;gap:5px}
+.lockup img{height:38px;width:auto}
+.lockup .tag{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--navy);color:#fff;font:700 9.5px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;padding:5px 7px;white-space:nowrap}
+.lockup .tag i{font-style:normal;color:var(--green);letter-spacing:.04em}
 .menu{display:flex;align-items:center;gap:2px 30px}
 .menu>a,.ddb{text-decoration:none;font:500 17px var(--text);color:#2c3a4a;padding:10px 0;background:none;border:0;cursor:pointer;letter-spacing:.01em;white-space:nowrap}
 .menu>a:hover,.ddb:hover,.menu>a[aria-current=page],.ddb.cur{color:var(--blue)}
@@ -107,6 +110,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:1060px){
 .burger{display:inline-flex;align-items:center}
 .nav .wrap{flex-wrap:wrap}
+.nav .lockup img{height:30px}
+.nav .lockup .tag{font-size:7.5px;letter-spacing:.08em;padding:4px 6px;gap:6px}
 .menu{display:none;order:3;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:6px 0 10px}
 .menu.open{display:flex}
 .menu>a{padding:13px 4px;border-bottom:1px solid var(--line)}
@@ -121,7 +126,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
 <div class="wrap">
-<a class="brand" href="#/" aria-label="UML Finance Society home"><img src="img/logo.png" alt="UMLFS, UMass Lowell Finance Society" width="527" height="161"></a>
+<a class="brand" href="#/" aria-label="UML Finance Society home"><span class="lockup"><img src="img/logo-mark.png" alt="UMLFS" width="527" height="98"><span class="tag"><span>UMass Lowell Finance Society</span><i>&#9650; 20.26%</i></span></span></a>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
 <nav class="menu" id="menu" aria-label="Main">
 <div class="dd"><button class="ddb" type="button" aria-expanded="false">About Us</button><div class="drop">
@@ -308,7 +313,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="band">
 <div class="wrap journey reveal">
 <div><h2>Follow our journey</h2><p class="muted" style="margin-top:16px">Recaps, research and every new event, posted as it happens.</p>
-<div class="soc"><a id="liSoc" href="#" aria-label="UML Finance Society on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.15-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg></a><a data-join href="#" aria-label="UML Finance Society on CampusGroups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.5 8.5 12 14l8.5-4.45V16h2V8.5zM5.5 12.6V16c0 1.9 2.9 3.5 6.5 3.5s6.5-1.6 6.5-3.5v-3.4L12 16z"/></svg></a></div></div>
+<div class="soc"><a id="liSoc" href="#" aria-label="UML Finance Society on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.15-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg></a><a id="igSoc" href="#" hidden target="_blank" rel="noopener" aria-label="UML Finance Society on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17 5.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM16.2 2.5H7.8A5.3 5.3 0 0 0 2.5 7.8v8.4a5.3 5.3 0 0 0 5.3 5.3h8.4a5.3 5.3 0 0 0 5.3-5.3V7.8a5.3 5.3 0 0 0-5.3-5.3zm3.6 13.7a3.6 3.6 0 0 1-3.6 3.6H7.8a3.6 3.6 0 0 1-3.6-3.6V7.8a3.6 3.6 0 0 1 3.6-3.6h8.4a3.6 3.6 0 0 1 3.6 3.6z"/></svg></a><a data-join href="#" aria-label="UML Finance Society on CampusGroups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.5 8.5 12 14l8.5-4.45V16h2V8.5zM5.5 12.6V16c0 1.9 2.9 3.5 6.5 3.5s6.5-1.6 6.5-3.5v-3.4L12 16z"/></svg></a></div></div>
 <div class="car"><div class="track" id="track" tabindex="0" aria-label="Photos and research from fall 2026"></div>
 <div class="carb"><button type="button" id="carL" aria-label="Scroll back">&#8592;</button><button type="button" id="carR" aria-label="Scroll forward">&#8594;</button></div></div>
 </div>
@@ -689,6 +694,7 @@ textarea{min-height:140px;resize:vertical}
 <li><b>Email</b><span><span class="addr"></span><button class="copy" type="button" id="copy">Copy</button></span></li>
 <li><b>CampusGroups</b><a id="cgLink" href="#">uml.campusgroups.com/finance</a></li>
 <li><b>LinkedIn</b><a id="liLink" href="#">UML Finance Society</a></li>
+<li id="igRow" hidden><b>Instagram</b><a id="igLink" href="#" target="_blank" rel="noopener"></a></li>
 <li><b>Where</b><span>Manning School of Business, UMass Lowell</span></li>
 </ul>
 <form class="cf" id="f" novalidate>
@@ -710,7 +716,8 @@ textarea{min-height:140px;resize:vertical}
 footer{background:var(--navy);color:#b7c7d8;font-size:16.5px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:40px 56px}
 footer .chip{background:#fff;padding:10px 14px;display:inline-block}
-footer .chip img{height:46px;width:auto}
+footer .chip .lockup img{height:46px}
+footer .chip .lockup .tag{font-size:11.5px;padding:6px 8px}
 footer h4{margin:0 0 16px;font:400 22px var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--green)}
 footer p{margin:0 0 6px}
 footer a{color:#e3ecf5;text-decoration:none}
@@ -722,9 +729,9 @@ footer .base{grid-column:1/-1;font-size:13.5px;color:#8ea3b9;display:flex;flex-w
 </style>
 <footer class="band">
 <div class="wrap">
-<div><span class="chip"><img src="img/logo.png" alt="UMLFS" width="527" height="161"></span><p style="margin-top:18px;max-width:34ch">Where students become finance professionals. A student organization at the University of Massachusetts Lowell.</p></div>
+<div><span class="chip"><span class="lockup"><img src="img/logo-mark.png" alt="UMLFS" width="527" height="98"><span class="tag"><span>UMass Lowell Finance Society</span><i>&#9650; 20.26%</i></span></span></span><p style="margin-top:18px;max-width:34ch">Where students become finance professionals. A student organization at the University of Massachusetts Lowell.</p></div>
 <div class="fn"><h4>Next event</h4><div id="fNext"></div></div>
-<div><h4>Contact</h4><p><a class="addr" href="#"></a></p><p><a id="liFoot" href="#">LinkedIn</a></p><p><a data-join href="#">Join on CampusGroups</a></p></div>
+<div><h4>Contact</h4><p><a class="addr" href="#"></a></p><p><a id="liFoot" href="#">LinkedIn</a></p><p id="igFootP" hidden><a id="igFoot" href="#" target="_blank" rel="noopener">Instagram</a></p><p><a data-join href="#">Join on CampusGroups</a></p></div>
 <nav class="links" aria-label="Footer"><a href="#/about">About</a><a href="#/board">E-board</a><a href="#/events">Events</a><a href="#/analysts">Analyst Program</a><a href="#/research">Research</a><a href="#/visits">Site visits</a><a href="#/competitions">Competitions</a><a href="#/careers">Careers</a><a href="#/alumni">Alumni</a><a href="#/partners">Partners</a><a href="#/support">Support</a><a href="#/contact">Contact</a></nav>
 <div class="base"><span>Student research is educational and not investment advice.</span><span id="upd"></span></div>
 </div>
@@ -749,6 +756,7 @@ $$("[data-join]").forEach(a=>a.href=S.join);$("#joinTop").href=S.join;
 $("#cgLink").href=S.campusgroups;$("#liLink").href=S.linkedin;$("#liFoot").href=S.linkedin;$("#liSoc").href=S.linkedin;
 $$(".addr").forEach(x=>{x.textContent=S.email;if(x.tagName==="A")x.href="mailto:"+S.email});
 $("#upd").textContent="Updated "+S.updated;
+if(S.instagram){$("#igSoc").href=$("#igLink").href=$("#igFoot").href=S.instagram;$("#igLink").textContent="@"+S.instagram.replace(/\/$/,"").split("/").pop();$("#igSoc").hidden=$("#igRow").hidden=$("#igFootP").hidden=false}
 
 // stats
 const ICON={people:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="6"/><circle cx="11" cy="20" r="4.5"/><circle cx="37" cy="20" r="4.5"/><path d="M14 40c0-6.5 4.5-11 10-11s10 4.5 10 11M3 38c0-5 3.5-8.5 8-8.5 2 0 3.6.6 4.9 1.6M45 38c0-5-3.5-8.5-8-8.5-2 0-3.6.6-4.9 1.6"/></svg>',calendar:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="33" rx="2"/><path d="M6 18h36M15 5v8M33 5v8M14 26h4M22 26h4M30 26h4M14 33h4M22 33h4"/></svg>',chart:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 4h20l8 8v32H10z"/><path d="M30 4v8h8M16 36l6-7 5 4 6-9"/><path d="M16 20h10"/></svg>'};
